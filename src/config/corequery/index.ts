@@ -7,6 +7,7 @@ import { createServiceSources } from "./service-sources.js";
 import { regionalGtfsConfig, suburbanGtfsConfig } from "../gtfs/index.js";
 import { GtfsSystem } from "corequery-gtfs";
 import { TrainqueryLogger } from "../../logger/trainquery-logger.js";
+import { getViaStringForDeparture } from "./get-via-string-for-departure.js";
 
 export type CustomContext = {
   readonly trainqueryLogger: TrainqueryLogger;
@@ -47,6 +48,8 @@ export function createConfigBuilder({
       // TODO: Need some way to plug in Southern Cross platform data for
       // regional services.
       serviceSources: createServiceSources(relayManager),
+
+      getViaStringForDeparture: getViaStringForDeparture,
 
       custom: {
         trainqueryLogger: logger,
