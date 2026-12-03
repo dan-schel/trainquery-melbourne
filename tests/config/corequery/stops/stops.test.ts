@@ -26,7 +26,6 @@ describe("stops", () => {
         `${previous.name} should be listed after ${entry.name} in alphabetical order.`,
       );
     });
-
   });
 
   it("uses the regional GTFS location for Melton", () => {
