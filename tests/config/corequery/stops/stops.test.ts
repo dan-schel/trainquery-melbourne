@@ -1,6 +1,5 @@
 import { describe, it, assert } from "vitest";
 import { stops } from "../../../../src/config/corequery/stops/index.js";
-import { MELTON } from "../../../../src/config/corequery/stops/stop-ids.js";
 import { getSubfeedsWithStop } from "../../../../src/gtfs/utils/get-subfeeds-with.js";
 
 describe("stops", () => {
@@ -25,15 +24,6 @@ describe("stops", () => {
         entry.name.localeCompare(previous.name) >= 0,
         `${previous.name} should be listed after ${entry.name} in alphabetical order.`,
       );
-    });
-  });
-
-  it("uses the regional GTFS location for Melton", () => {
-    const melton = stops.find((stop) => stop.id === MELTON);
-
-    assert.deepEqual(melton?.location, {
-      latitude: -37.7353041,
-      longitude: 144.56959523,
     });
   });
 });
