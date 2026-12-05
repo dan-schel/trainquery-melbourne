@@ -2,6 +2,8 @@ import type { GetViaStringForDepartureConfig } from "corequery";
 import * as stop from "./stops/stop-ids.js";
 import * as serviceTag from "./lines/service-tags.js";
 
+const loopStops = [stop.FLAGSTAFF, stop.MELBOURNE_CENTRAL, stop.PARLIAMENT];
+
 export const getViaStringForDeparture: GetViaStringForDepartureConfig = (
   departure,
   vehicleMovementsOfInterest,
@@ -13,25 +15,26 @@ export const getViaStringForDeparture: GetViaStringForDepartureConfig = (
     .filter((movement) => movement.isServicing)
     .map((movement) => movement.stopId);
 
-  const goesViaLoop =
-    futureStops.includes(stop.FLAGSTAFF) &&
-    futureStops.includes(stop.MELBOURNE_CENTRAL) &&
-    futureStops.includes(stop.PARLIAMENT);
+  if (futureStops.includes(stop.TOWN_HALL)) {
+    return "via Town Hall";
+  }
 
+  const goesViaLoop = loopStops.every((x) => futureStops.includes(x));
   const goesViaFlindersStreet = futureStops.includes(stop.FLINDERS_STREET);
-
   const continues = departure.service.nextServiceOfEntireVehicle != null;
 
   if (goesViaFlindersStreet && goesViaLoop) {
-    return "via Flinders Street & Loop";
+    const servicesFlindersStreetFirst =
+      futureStops.indexOf(stop.FLINDERS_STREET) <
+      futureStops.findIndex((x) => loopStops.includes(x));
+
+    return servicesFlindersStreetFirst
+      ? "via Flinders Street & Loop"
+      : "via Loop & Flinders Street";
   }
 
   if (goesViaFlindersStreet && continues) {
     return "via Flinders Street";
-  }
-
-  if (futureStops.includes(stop.TOWN_HALL)) {
-    return "via Town Hall";
   }
 
   if (goesViaLoop) {
