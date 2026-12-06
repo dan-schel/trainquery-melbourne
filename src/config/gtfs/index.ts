@@ -9,9 +9,14 @@ import {
   convertToCorequeryGtfsStopIdsConfig,
   splitMultifeedIdConfig,
 } from "../../gtfs/ids.js";
+import { Tags } from "corequery";
+import { serviceTagSuccession } from "../corequery/lines/service-tag-succession.js";
 
 const splitLineGtfsIds = splitMultifeedIdConfig(lineGtfsIds);
 const splitStopGtfsIds = splitMultifeedIdConfig(stopGtfsIds);
+
+const applyServiceTagSuccession = (explicitTags: readonly number[]) =>
+  Tags.build(explicitTags, serviceTagSuccession).all();
 
 export const suburbanGtfsConfig: GtfsConfig = {
   lineGtfsIds: convertToCorequeryGtfsLineIdsConfig(splitLineGtfsIds.suburban),
@@ -19,6 +24,7 @@ export const suburbanGtfsConfig: GtfsConfig = {
   lineRoutesMapping: lineRoutesMapping,
   bonusLinesMapping: bonusLinesMapping,
   timezoneConfig: timezoneConfig,
+  applyServiceTagSuccession,
 };
 
 export const regionalGtfsConfig: GtfsConfig = {
@@ -27,4 +33,5 @@ export const regionalGtfsConfig: GtfsConfig = {
   lineRoutesMapping: lineRoutesMapping,
   bonusLinesMapping: bonusLinesMapping,
   timezoneConfig: timezoneConfig,
+  applyServiceTagSuccession,
 };

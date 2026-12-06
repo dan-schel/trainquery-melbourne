@@ -74,5 +74,10 @@ function isCompatible(
   instance: UniqueStoppingPattern,
   route: RouteConfig,
 ): boolean {
-  return Route.build(route).matchesStoppingOrder(instance.pattern.stops);
+  // Service tags don't matter for what we're doing here!
+  const noTagSuccession = (x: readonly number[]) => x;
+
+  return Route.build(route, noTagSuccession).matchesStoppingOrder(
+    instance.pattern.stops,
+  );
 }

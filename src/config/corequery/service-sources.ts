@@ -18,13 +18,22 @@ export function createServiceSources(
   relayManager: RelayManager,
 ): ServiceSourcesConfig {
   return [
-    createServiceSource("gtfs-suburban", relayManager.suburbanGtfs),
-    createServiceSource("gtfs-regional", relayManager.regionalGtfs),
+    createServiceSource(
+      "gtfs-suburban",
+      "GTFS (Suburban)",
+      relayManager.suburbanGtfs,
+    ),
+    createServiceSource(
+      "gtfs-regional",
+      "GTFS (Regional)",
+      relayManager.regionalGtfs,
+    ),
   ];
 }
 
 function createServiceSource(
   sourceId: string,
+  name: string,
   gtfsSystem: GtfsSystem,
 ): ServiceSource {
   return new GtfsServiceSource<
@@ -39,7 +48,9 @@ function createServiceSource(
     GenericConnection
   >({
     sourceId,
+    name,
     gtfsSystem,
+
     departureIterationLimitHours: 14 * 24, // 14 days
     timeRounding: "nearest-minute",
 
