@@ -20,12 +20,12 @@ export function createServiceSources(
   return [
     createServiceSource(
       "gtfs-suburban",
-      "GTFS (Suburban)",
+      "GTFS (suburban)",
       relayManager.suburbanGtfs,
     ),
     createServiceSource(
       "gtfs-regional",
-      "GTFS (Regional)",
+      "GTFS (regional)",
       relayManager.regionalGtfs,
     ),
   ];
