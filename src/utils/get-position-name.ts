@@ -8,7 +8,8 @@ export function getPositionName(
   const stop = stops.find((s) => s.id === stopId);
   if (stop == null) return null;
 
-  return (
-    stop.positions.find((p) => p.stopPositionId === positionId)?.name ?? null
-  );
+  const position = stop.positions.find((p) => p.stopPositionId === positionId);
+  if (position == null) return null;
+
+  return `Platform ${position.name}`;
 }
