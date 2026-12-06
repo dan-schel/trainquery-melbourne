@@ -187,7 +187,11 @@ describe("lineRoutesMapping", () => {
       if (linesExemptedFromHavingCompatibleDiagrams.includes(line.id)) continue;
 
       const routeConfigs = lineRoutesMapping[line.id] ?? [];
-      const routes = routeConfigs.map((r) => Route.build(r));
+
+      // Service tags don't matter for what we're doing here!
+      const noTagSuccession = (x: readonly number[]) => x;
+
+      const routes = routeConfigs.map((r) => Route.build(r, noTagSuccession));
 
       for (const diagram of line.diagram.entries) {
         const stopLists = toLinearStopLists(diagram.shape);
