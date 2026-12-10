@@ -7,7 +7,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "adm-zip": "0.6.1",
     "chalk": "6.0.1",
-    "corequery": "0.43.0",
+    "corequery": "0.43.2",
     "corequery-gtfs": "3.0.1",
     "csv-parser": "3.2.1",
     "dotenv": "18.0.10",
