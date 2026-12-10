@@ -2073,7 +2073,7 @@ export const MELTON: StopConfig = {
   name: "Melton",
   tags: [tag.REGIONAL_GTFS_SUBFEED],
   urlPath: "melton",
-  location: { latitude: -37.7353041, longitude: 144.56959523 },
+  location: { latitude: -37.70349115, longitude: 144.57119071 },
   positions: [
     { stopPositionId: position.PLATFORM_1, name: "1" },
     { stopPositionId: position.PLATFORM_2, name: "2" },
