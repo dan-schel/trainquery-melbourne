@@ -154,7 +154,7 @@ const allTrains: StopDefaultDepartureFeedConfig = {
 };
 
 function simpleFilterExpression(key: string, tag: number) {
-  return DepartureFilterExpression.createOrThrow([
-    DepartureFilterExpressionClause.createOrThrow(key, [tag.toFixed()]),
+  return new DepartureFilterExpression([
+    new DepartureFilterExpressionClause(key, [tag.toFixed()]),
   ]);
 }
