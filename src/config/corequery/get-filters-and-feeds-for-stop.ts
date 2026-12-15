@@ -1,5 +1,7 @@
 import {
   automaticPositionFilterKey,
+  DepartureFilterExpression,
+  DepartureFilterExpressionClause,
   SERVICE_TAG_FILTER_BUILDER,
   type GetFiltersAndFeedsForStopConfig,
   type StopDefaultDepartureFeedConfig,
@@ -11,8 +13,6 @@ import * as lineTag from "./lines/line-tags.js";
 import * as stop from "./stops/stop-ids.js";
 import * as position from "./stops/stop-position-ids.js";
 import * as stopTag from "./stops/stop-tags.js";
-import { DepartureFilterExpression } from "../../../../corequery/server/dist/shared/data/departure-filters/departure-filter-expression.js";
-import { DepartureFilterExpressionClause } from "../../../../corequery/server/dist/shared/data/departure-filters/departure-filter-expression-clause.js";
 
 export const getFiltersAndFeedsForStop: GetFiltersAndFeedsForStopConfig<
   CustomContext
