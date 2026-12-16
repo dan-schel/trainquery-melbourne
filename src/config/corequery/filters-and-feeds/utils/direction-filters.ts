@@ -10,11 +10,9 @@ import {
 import * as serviceTag from "../../lines/service-tags.js";
 import type { CustomContext } from "../../index.js";
 
-type DirectionType = "regular" | "metro-tunnel";
-
 const directionFilterKey = "direction";
 
-const items: Record<DirectionType, CustomStopDepartureFilterConfig[]> = {
+const items = {
   "regular": [
     {
       name: "Citybound trains",
@@ -39,7 +37,21 @@ const items: Record<DirectionType, CustomStopDepartureFilterConfig[]> = {
       value: serviceTag.WESTBOUND.toFixed(),
     },
   ],
-};
+  "city-loop": [
+    {
+      name: "Travelling clockwise",
+      nameWithinGroup: "Clockwise",
+      value: serviceTag.CITY_LOOP_CLOCKWISE.toFixed(),
+    },
+    {
+      name: "Travelling anticlockwise",
+      nameWithinGroup: "Anticlockwise",
+      value: serviceTag.CITY_LOOP_ANTICLOCKWISE.toFixed(),
+    },
+  ],
+} satisfies Record<string, CustomStopDepartureFilterConfig[]>;
+
+type DirectionType = keyof typeof items;
 
 export function createDirectionFilter({
   directions,
