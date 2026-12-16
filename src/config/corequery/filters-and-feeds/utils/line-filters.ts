@@ -1,19 +1,34 @@
 import {
   automaticLineFilterKey,
+  automaticLineFilterSortOrder,
   LINE_FILTER_BUILDER,
   type CustomStopDepartureFilterGroupConfig,
+  type DepartureFilterFunctionBuilder,
 } from "corequery";
 import type { CustomContext } from "../../index.js";
 import { lineRoutesMapping } from "../../../gtfs/line-routes-mapping.js";
 import { parseIntThrow } from "@dan-schel/js-utils";
 import { lines } from "../../lines/index.js";
 import { requireLineName } from "../../../../utils/require-line-name.js";
+import { nextServiceIfApplicableLineFilterBuilder } from "./next-service-if-applicable-line-filter-builder.js";
+
+type LineResolutionType = "regular" | "next-service-if-applicable";
+
+const functionBuilders: Record<
+  LineResolutionType,
+  DepartureFilterFunctionBuilder<CustomContext>
+> = {
+  "regular": LINE_FILTER_BUILDER,
+  "next-service-if-applicable": nextServiceIfApplicableLineFilterBuilder,
+};
 
 export function createLineFilter({
   stopId,
+  lineResolution,
   forceSingleList,
 }: {
   stopId: number;
+  lineResolution: LineResolutionType;
   forceSingleList: boolean;
 }): CustomStopDepartureFilterGroupConfig<CustomContext> | null {
   const lineIds = getLineIdsWithStopOnGtfsRoutes(stopId);
@@ -35,9 +50,10 @@ export function createLineFilter({
   return {
     key: automaticLineFilterKey,
     name: "By line",
-    functionBuilder: LINE_FILTER_BUILDER,
+    functionBuilder: functionBuilders[lineResolution],
     items: items,
     forceSingleList: forceSingleList,
+    sortOrder: automaticLineFilterSortOrder,
   };
 }
 

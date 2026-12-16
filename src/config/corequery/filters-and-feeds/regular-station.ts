@@ -15,12 +15,13 @@ export function createRegularStationFiltersAndFeeds(
 ): StopFiltersAndFeedsConfig<CustomContext> {
   const filters: StopDepartureFiltersConfig<CustomContext> = {
     lines: "off",
-
     positions: "all",
+    positionsForceSingleList: true,
 
     customGroups: [
       createLineFilter({
         stopId: stopId,
+        lineResolution: "regular",
         forceSingleList: false,
       }),
       createDirectionFilter({

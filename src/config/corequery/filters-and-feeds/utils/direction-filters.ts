@@ -1,4 +1,5 @@
 import {
+  automaticLineFilterSortOrder,
   DepartureFilterExpression,
   DepartureFilterExpressionClause,
   SERVICE_TAG_FILTER_BUILDER,
@@ -53,6 +54,9 @@ export function createDirectionFilter({
     functionBuilder: SERVICE_TAG_FILTER_BUILDER,
     items: items[directions],
     forceSingleList: forceSingleList,
+
+    // Below line, but above platform.
+    sortOrder: automaticLineFilterSortOrder + 0.5,
   };
 }
 
