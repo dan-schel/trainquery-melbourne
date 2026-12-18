@@ -622,7 +622,7 @@ export const CASTLEMAINE: StopConfig = {
   name: "Castlemaine",
   tags: [tag.REGIONAL_GTFS_SUBFEED],
   urlPath: "castlemaine",
-  location: { latitude: -37.06284167, longitude: 144.21397878 },
+  location: { latitude: -37.06283056, longitude: 144.21388923 },
   positions: [
     { stopPositionId: position.PLATFORM_1, name: "1" },
     { stopPositionId: position.PLATFORM_2, name: "2" },
@@ -3740,7 +3740,7 @@ export const WOODEND: StopConfig = {
   name: "Woodend",
   tags: [tag.REGIONAL_GTFS_SUBFEED],
   urlPath: "woodend",
-  location: { latitude: -37.35879859, longitude: 144.52589012 },
+  location: { latitude: -37.35928985, longitude: 144.52611107 },
   positions: [
     { stopPositionId: position.PLATFORM_1, name: "1" },
     { stopPositionId: position.PLATFORM_2, name: "2" },
