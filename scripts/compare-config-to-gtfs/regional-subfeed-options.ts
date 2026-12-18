@@ -28,8 +28,13 @@ export const regionalSubfeedOptions: ComparisonOptions = {
       ),
     },
 
+    // The Gippsland line uses East Pakenham occasionally.
     [stop.EAST_PAKENHAM]: {
-      // East Pakenham disappears from the GTFS data sometimes.
+      ignoreNotFoundInGtfs: true,
+    },
+
+    // The Geelong line uses Werribee occasionally.
+    [stop.WERRIBEE]: {
       ignoreNotFoundInGtfs: true,
     },
   },
