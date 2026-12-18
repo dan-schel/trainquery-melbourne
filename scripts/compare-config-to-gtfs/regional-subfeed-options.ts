@@ -32,5 +32,9 @@ export const regionalSubfeedOptions: ComparisonOptions = {
       // East Pakenham disappears from the GTFS data sometimes.
       ignoreNotFoundInGtfs: true,
     },
+
+    [stop.WERRIBEE]: {
+      ignoreNotFoundInGtfs: true,
+    },
   },
 };
