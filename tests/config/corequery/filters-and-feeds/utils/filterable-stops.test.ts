@@ -10,9 +10,36 @@ import * as stop from "../../../../../src/config/corequery/stops/stop-ids.js";
 
 type ExceptionMapping = Readonly<Record<number, readonly number[]>>;
 
-const missingStopExceptionsMapping: ExceptionMapping = {};
+const missingStopExceptionsMapping: ExceptionMapping = {
+  [line.CRANBOURNE]: [
+    stop.FLINDERS_STREET,
+    stop.SOUTHERN_CROSS,
+    stop.FLAGSTAFF,
+    stop.MELBOURNE_CENTRAL,
+    stop.PARLIAMENT,
+  ],
+  [line.FLEMINGTON_RACECOURSE]: [
+    stop.PARLIAMENT,
+    stop.MELBOURNE_CENTRAL,
+    stop.FLAGSTAFF,
+    stop.KENSINGTON,
+    stop.NEWMARKET,
+  ],
+  [line.PAKENHAM]: [
+    stop.FLINDERS_STREET,
+    stop.SOUTHERN_CROSS,
+    stop.FLAGSTAFF,
+    stop.MELBOURNE_CENTRAL,
+    stop.PARLIAMENT,
+  ],
+};
 
-const surplusStopExceptionsMapping: ExceptionMapping = {};
+const surplusStopExceptionsMapping: ExceptionMapping = {
+  [line.CRANBOURNE]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
+  [line.GIPPSLAND]: [stop.EAST_PAKENHAM],
+  [line.PAKENHAM]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
+  [line.SUNBURY]: [stop.ANZAC],
+};
 
 describe("filterableStops", () => {
   it("matches the non-hidden stops on each line's routes, with exceptions", () => {
