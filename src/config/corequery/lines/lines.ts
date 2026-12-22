@@ -243,6 +243,9 @@ export const CRANBOURNE: LineConfig = {
   diagram: createLinearDiagram({
     color: "cyan",
     stops: [
+      stop.ARDEN,
+      stop.PARKVILLE,
+      stop.STATE_LIBRARY,
       stop.TOWN_HALL,
       stop.ANZAC,
       { stopId: stop.HAWKSBURN, type: "always-express" },
@@ -558,6 +561,9 @@ export const PAKENHAM: LineConfig = {
   diagram: createLinearDiagram({
     color: "cyan",
     stops: [
+      stop.ARDEN,
+      stop.PARKVILLE,
+      stop.STATE_LIBRARY,
       stop.TOWN_HALL,
       stop.ANZAC,
       { stopId: stop.HAWKSBURN, type: "always-express" },
@@ -705,6 +711,7 @@ export const SUNBURY: LineConfig = {
   diagram: createLinearDiagram({
     color: "cyan",
     stops: [
+      stop.ANZAC,
       stop.TOWN_HALL,
       stop.STATE_LIBRARY,
       stop.PARKVILLE,
