@@ -266,6 +266,7 @@ export const CRANBOURNE: LineConfig = {
       stop.MERINDA_PARK,
       stop.CRANBOURNE,
     ],
+    continuingLines: [line.SUNBURY],
   }),
 };
 
@@ -585,6 +586,7 @@ export const PAKENHAM: LineConfig = {
       stop.PAKENHAM,
       stop.EAST_PAKENHAM,
     ],
+    continuingLines: [line.SUNBURY],
   }),
 };
 
@@ -613,6 +615,7 @@ export const SANDRINGHAM: LineConfig = {
       stop.HAMPTON,
       stop.SANDRINGHAM,
     ],
+    continuingLines: [line.WERRIBEE, line.WILLIAMSTOWN],
   }),
 };
 
@@ -719,6 +722,7 @@ export const SUNBURY: LineConfig = {
       stop.DIGGERS_REST,
       stop.SUNBURY,
     ],
+    continuingLines: [line.CRANBOURNE, line.PAKENHAM],
   }),
 };
 
@@ -778,6 +782,7 @@ export const WERRIBEE: LineConfig = {
       stop.HOPPERS_CROSSING,
       stop.WERRIBEE,
     ],
+    continuingLines: [line.SANDRINGHAM],
   }),
 };
 
@@ -804,5 +809,6 @@ export const WILLIAMSTOWN: LineConfig = {
       stop.WILLIAMSTOWN_BEACH,
       stop.WILLIAMSTOWN,
     ],
+    continuingLines: [line.SANDRINGHAM],
   }),
 };
