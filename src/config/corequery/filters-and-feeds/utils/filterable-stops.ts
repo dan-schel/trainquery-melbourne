@@ -169,26 +169,24 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.MERINDA_PARK,
     stop.CRANBOURNE,
 
-    stop.FLINDERS_STREET,
-    stop.SOUTHERN_CROSS,
-    stop.FLAGSTAFF,
-    stop.MELBOURNE_CENTRAL,
-    stop.PARLIAMENT,
+    // For "next-service-if-applicable" filtering.
+    stop.ARDEN,
+    stop.PARKVILLE,
+    stop.STATE_LIBRARY,
+
+    // For footy specials.
     stop.RICHMOND,
+
+    // For disrupted trains terminating at South Yarra.
     stop.SOUTH_YARRA,
   ],
 
   [line.FLEMINGTON_RACECOURSE]: [
     stop.FLINDERS_STREET,
-    stop.PARLIAMENT,
-    stop.MELBOURNE_CENTRAL,
-    stop.FLAGSTAFF,
+    stop.SOUTHERN_CROSS,
     stop.NORTH_MELBOURNE,
-    stop.KENSINGTON,
-    stop.NEWMARKET,
     stop.SHOWGROUNDS,
     stop.FLEMINGTON_RACECOURSE,
-    stop.SOUTHERN_CROSS,
   ],
 
   [line.FRANKSTON]: [
@@ -251,6 +249,8 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.TERANG,
     stop.SHERWOOD_PARK,
     stop.WARRNAMBOOL,
+
+    // For disrupted trains terminating at Werribee.
     stop.WERRIBEE,
   ],
 
@@ -263,6 +263,7 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.DANDENONG,
     stop.BERWICK,
     stop.PAKENHAM,
+    stop.EAST_PAKENHAM,
     stop.NAR_NAR_GOON,
     stop.TYNONG,
     stop.GARFIELD,
@@ -426,12 +427,15 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.PAKENHAM,
     stop.EAST_PAKENHAM,
 
-    stop.FLINDERS_STREET,
-    stop.SOUTHERN_CROSS,
-    stop.FLAGSTAFF,
-    stop.MELBOURNE_CENTRAL,
-    stop.PARLIAMENT,
+    // For "next-service-if-applicable" filtering.
+    stop.ARDEN,
+    stop.PARKVILLE,
+    stop.STATE_LIBRARY,
+
+    // For footy specials.
     stop.RICHMOND,
+
+    // For disruptions terminating at South Yarra.
     stop.SOUTH_YARRA,
   ],
 
@@ -514,13 +518,8 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.DIGGERS_REST,
     stop.SUNBURY,
 
-    stop.FLINDERS_STREET,
-    stop.PARLIAMENT,
-    stop.MELBOURNE_CENTRAL,
-    stop.FLAGSTAFF,
-    stop.NORTH_MELBOURNE,
-    stop.SOUTH_KENSINGTON,
-    stop.SOUTHERN_CROSS,
+    // For "next-service-if-applicable" filtering.
+    stop.ANZAC,
   ],
 
   [line.UPFIELD]: [
