@@ -10,7 +10,7 @@ import {
 import * as serviceTag from "../../lines/service-tags.js";
 import type { CustomContext } from "../../index.js";
 
-const directionFilterKey = "direction";
+export const directionFilterKey = "direction";
 
 const items = {
   "regular": [
@@ -35,18 +35,6 @@ const items = {
       name: "Westbound trains",
       nameWithinGroup: "Westbound",
       value: serviceTag.WESTBOUND.toFixed(),
-    },
-  ],
-  "city-loop": [
-    {
-      name: "Travelling clockwise",
-      nameWithinGroup: "Clockwise",
-      value: serviceTag.CITY_LOOP_CLOCKWISE.toFixed(),
-    },
-    {
-      name: "Travelling anticlockwise",
-      nameWithinGroup: "Anticlockwise",
-      value: serviceTag.CITY_LOOP_ANTICLOCKWISE.toFixed(),
     },
   ],
 } satisfies Record<string, CustomStopDepartureFilterConfig[]>;

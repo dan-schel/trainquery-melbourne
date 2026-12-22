@@ -18,14 +18,15 @@ export function createMetroTunnelStationsFiltersAndFeeds(
     positions: "all",
     positionsForceSingleList: true,
 
+    // TODO: In future, we'll configure `corequery-gtfs` (or more likely, an
+    // adapter in-between?) to substitute platforms in for every service here
+    // via deterministic (hardcoded) rules, so this could be set to false.
+    showPositionsUnreliableWarning: true,
+
     customGroups: [
       createLineFilter({
         stopId: stopId,
-
-        // TODO: Doesn't work, because Anzac isn't on Sunbury GTFS routes and
-        // vice-versa.
         lineResolution: "next-service-if-applicable",
-
         forceSingleList: true,
       }),
       createDirectionFilter({

@@ -21,6 +21,7 @@ export function createFlindersStreetFiltersAndFeeds(
     lines: "off",
     positions: "all",
     positionsForceSingleList: true,
+    showPositionsUnreliableWarning: true,
 
     customGroups: [
       createLineFilter({

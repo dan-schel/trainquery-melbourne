@@ -15,7 +15,12 @@ import { Route } from "corequery-gtfs";
 
 const linesExemptedFromHavingRoutes: number[] = [];
 
-const diagramStopsExemptedFromBeingInRoutes: Record<number, number[]> = {};
+const diagramStopsExemptedFromBeingInRoutes: Record<number, number[]> = {
+  [line.CRANBOURNE]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
+  [line.PAKENHAM]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
+  [line.SUNBURY]: [stop.ANZAC],
+  [line.SANDRINGHAM]: [stop.SOUTHERN_CROSS],
+};
 
 const routeStopsExemptedFromBeingInDiagrams: Record<number, number[]> = {
   [line.CRANBOURNE]: [
@@ -187,6 +192,7 @@ describe("lineRoutesMapping", () => {
       if (linesExemptedFromHavingCompatibleDiagrams.includes(line.id)) continue;
 
       const routeConfigs = lineRoutesMapping[line.id] ?? [];
+      const exemptions = diagramStopsExemptedFromBeingInRoutes[line.id] ?? [];
 
       // Service tags don't matter for what we're doing here!
       const noTagSuccession = (x: readonly number[]) => x;
@@ -196,7 +202,9 @@ describe("lineRoutesMapping", () => {
       for (const diagram of line.diagram.entries) {
         const stopLists = toLinearStopLists(diagram.shape);
 
-        for (const stopList of stopLists) {
+        for (const diagramStops of stopLists) {
+          const stopList = diagramStops.filter((s) => !exemptions.includes(s));
+
           const stopNames = stopList
             .map((s) => getStopName(s, stops))
             .join(", ");

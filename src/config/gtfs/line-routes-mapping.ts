@@ -676,32 +676,13 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
     serviceTags: [tag.OUTBOUND],
   }),
 
-  [line.SUNBURY]: [
-    ...withReversedRoute({
-      color: "cyan",
-      stops: formalizeRouteStops([
-        stop.TOWN_HALL,
-        stop.STATE_LIBRARY,
-        stop.PARKVILLE,
-        stop.ARDEN,
-        stop.FOOTSCRAY,
-        stop.MIDDLE_FOOTSCRAY,
-        stop.WEST_FOOTSCRAY,
-        stop.TOTTENHAM,
-        stop.SUNSHINE,
-        stop.ALBION,
-        stop.GINIFER,
-        stop.ST_ALBANS,
-        stop.KEILOR_PLAINS,
-        stop.WATERGARDENS,
-        stop.DIGGERS_REST,
-        stop.SUNBURY,
-      ]),
-      serviceTags: [tag.OUTBOUND, tag.WESTBOUND],
-    }),
-    ...createCityLoopRoutes("cyan", [
-      stop.NORTH_MELBOURNE,
-      stop.SOUTH_KENSINGTON,
+  [line.SUNBURY]: withReversedRoute({
+    color: "cyan",
+    stops: formalizeRouteStops([
+      stop.TOWN_HALL,
+      stop.STATE_LIBRARY,
+      stop.PARKVILLE,
+      stop.ARDEN,
       stop.FOOTSCRAY,
       stop.MIDDLE_FOOTSCRAY,
       stop.WEST_FOOTSCRAY,
@@ -715,7 +696,20 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.DIGGERS_REST,
       stop.SUNBURY,
     ]),
-  ],
+    serviceTags: [tag.OUTBOUND, tag.WESTBOUND],
+
+    // No city loop route for the Sunbury line, as I'm pretty sure it's now
+    // impossible for Sunbury line trains to avoid entering the Munnel.
+    //
+    // According to Vicsig, it looks like they'd need to build up enough
+    // momentum before Sunshine, divert onto the unelectrified RRL tracks (i.e.
+    // like a Bendigo line trains), and then switch back onto the electrified
+    // tracks at South Kensington.
+    //
+    // I have my doubts that Metro will be willing to perform such a maneuver
+    // while taking passengers, but y'know, I can always change the code if they
+    // indicate otherwise :)
+  }),
 
   [line.UPFIELD]: createCityLoopRoutes("yellow", [
     stop.NORTH_MELBOURNE,
