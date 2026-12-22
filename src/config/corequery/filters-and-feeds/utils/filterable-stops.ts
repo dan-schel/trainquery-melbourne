@@ -36,9 +36,11 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.BACCHUS_MARSH,
     stop.BALLAN,
     stop.BALLARAT,
+
     stop.WENDOUREE,
     stop.BEAUFORT,
     stop.ARARAT,
+
     stop.CRESWICK,
     stop.CLUNES,
     stop.TALBOT,
@@ -95,12 +97,14 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.CASTLEMAINE,
     stop.KANGAROO_FLAT,
     stop.BENDIGO,
+
     stop.EPSOM,
     stop.HUNTLY,
     stop.GOORNONG,
     stop.ELMORE,
     stop.ROCHESTER,
     stop.ECHUCA,
+
     stop.EAGLEHAWK,
     stop.RAYWOOD,
     stop.DINGEE,
@@ -462,6 +466,7 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.BROADFORD,
     stop.TALLAROOK,
     stop.SEYMOUR,
+
     stop.AVENEL,
     stop.EUROA,
     stop.VIOLET_TOWN,
@@ -471,6 +476,7 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.CHILTERN,
     stop.WODONGA,
     stop.ALBURY,
+
     stop.NAGAMBIE,
     stop.MURCHISON_EAST,
     stop.MOOROOPNA,
