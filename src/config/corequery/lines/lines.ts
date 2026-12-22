@@ -606,6 +606,7 @@ export const SANDRINGHAM: LineConfig = {
   diagram: createLinearDiagram({
     color: "pink",
     stops: [
+      stop.SOUTHERN_CROSS,
       stop.FLINDERS_STREET,
       stop.RICHMOND,
       stop.SOUTH_YARRA,

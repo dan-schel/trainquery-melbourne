@@ -19,6 +19,7 @@ const diagramStopsExemptedFromBeingInRoutes: Record<number, number[]> = {
   [line.CRANBOURNE]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
   [line.PAKENHAM]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
   [line.SUNBURY]: [stop.ANZAC],
+  [line.SANDRINGHAM]: [stop.SOUTHERN_CROSS],
 };
 
 const routeStopsExemptedFromBeingInDiagrams: Record<number, number[]> = {

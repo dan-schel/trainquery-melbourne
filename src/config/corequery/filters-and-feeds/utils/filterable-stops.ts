@@ -442,6 +442,7 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
   ],
 
   [line.SANDRINGHAM]: [
+    stop.SOUTHERN_CROSS,
     stop.FLINDERS_STREET,
     stop.RICHMOND,
     stop.SOUTH_YARRA,

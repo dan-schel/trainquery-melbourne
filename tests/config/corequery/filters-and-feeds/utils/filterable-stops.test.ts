@@ -39,6 +39,7 @@ const surplusStopExceptionsMapping: ExceptionMapping = {
   [line.GIPPSLAND]: [stop.EAST_PAKENHAM],
   [line.PAKENHAM]: [stop.ARDEN, stop.PARKVILLE, stop.STATE_LIBRARY],
   [line.SUNBURY]: [stop.ANZAC],
+  [line.SANDRINGHAM]: [stop.SOUTHERN_CROSS],
 };
 
 describe("filterableStops", () => {
