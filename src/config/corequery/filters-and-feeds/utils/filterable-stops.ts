@@ -1,6 +1,8 @@
 import * as line from "../../lines/line-ids.js";
 import * as stop from "../../stops/stop-ids.js";
 
+// This mapping is used to determine which line filters to enable at each stop.
+
 export const filterableStops: Readonly<Record<number, readonly number[]>> = {
   [line.ALAMEIN]: [
     stop.FLINDERS_STREET,
