@@ -507,6 +507,7 @@ export const filterableStops: Readonly<Record<number, readonly number[]>> = {
     stop.WATERGARDENS,
     stop.DIGGERS_REST,
     stop.SUNBURY,
+
     stop.FLINDERS_STREET,
     stop.PARLIAMENT,
     stop.MELBOURNE_CENTRAL,
