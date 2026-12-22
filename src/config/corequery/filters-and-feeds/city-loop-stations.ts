@@ -19,6 +19,10 @@ import * as position from "../stops/stop-position-ids.js";
 //
 // To the point below, I suppose Pakenham and Cranbourne should be included
 // under platform 2.
+//
+// ^^^ Actually, I think the adapter idea I have below is stronger, and solves
+// the same problem (any train running through these stations without platform
+// data will have one assigned via deterministic rules).
 
 const platform1: StopDefaultDepartureFeedConfig = {
   name: "Trains on platform 1",
@@ -67,6 +71,11 @@ export function createCityLoopStationsFiltersAndFeeds(
     lines: "off",
     positions: "all",
     positionsForceSingleList: true,
+
+    // TODO: In future, we'll configure `corequery-gtfs` (or more likely, an
+    // adapter in-between?) to substitute platforms in for every service here
+    // via deterministic (hardcoded) rules, so this could be set to false.
+    showPositionsUnreliableWarning: true,
 
     customGroups: [
       // TODO: Pakenham, Cranbourne, and Sunbury appear in this list. Should
