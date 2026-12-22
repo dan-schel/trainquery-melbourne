@@ -1,4 +1,5 @@
 import {
+  automaticLineFilterSortOrder,
   automaticPositionFilterKey,
   DepartureFilterExpression,
   DepartureFilterExpressionClause,
@@ -7,22 +8,14 @@ import {
   type StopFiltersAndFeedsConfig,
 } from "corequery";
 import type { CustomContext } from "../index.js";
-import { createDirectionFilter } from "./utils/direction-filters.js";
-import { nonNull } from "@dan-schel/js-utils";
+import { directionFilterKey } from "./utils/direction-filters.js";
+import { nonNull, parseIntThrow } from "@dan-schel/js-utils";
 import { createLineFilter } from "./utils/line-filters.js";
 import * as position from "../stops/stop-position-ids.js";
-
-// TODO: Because these are the default feeds, and platform data isn't
-// guaranteed, re-implement these as custom "line group" filters, i.e. the
-// filter for "Platform 1" really just filters "trains on the Mernda,
-// Hurstbridge, or City Circle lines".
-//
-// To the point below, I suppose Pakenham and Cranbourne should be included
-// under platform 2.
-//
-// ^^^ Actually, I think the adapter idea I have below is stronger, and solves
-// the same problem (any train running through these stations without platform
-// data will have one assigned via deterministic rules).
+import { cityLoopDirectionFilterBuilder } from "./utils/city-loop-direction-filter-builder.js";
+import { cityLoopDirections } from "./utils/city-loop-directions.js";
+import { getStopName } from "../../../utils/get-stop-name.js";
+import { stops } from "../stops/index.js";
 
 const platform1: StopDefaultDepartureFeedConfig = {
   name: "Trains on platform 1",
@@ -83,10 +76,16 @@ export function createCityLoopStationsFiltersAndFeeds(
         lineResolution: "next-service-if-applicable",
         forceSingleList: true,
       }),
-      createDirectionFilter({
-        directions: "city-loop",
+      {
+        key: directionFilterKey,
+        name: "By direction",
+        functionBuilder: cityLoopDirectionFilterBuilder,
+        items: formDirectionItems(stopId),
         forceSingleList: true,
-      }),
+
+        // Below line, but above platform.
+        sortOrder: automaticLineFilterSortOrder + 0.5,
+      },
     ].filter(nonNull),
   };
 
@@ -94,4 +93,19 @@ export function createCityLoopStationsFiltersAndFeeds(
     filters,
     defaultFeeds: [platform1, platform2, platform3, platform4],
   };
+}
+
+function formDirectionItems(stopId: number) {
+  const entries = Object.entries(cityLoopDirections[stopId] ?? {});
+
+  return entries.map(([key]) => {
+    const directionStopId = parseIntThrow(key);
+    const stopName = getStopName(directionStopId, stops);
+
+    return {
+      name: `Trains towards ${stopName}`,
+      nameWithinGroup: `Towards ${stopName}`,
+      value: directionStopId.toFixed(),
+    };
+  });
 }
