@@ -26,11 +26,7 @@ export function createMetroTunnelStationsFiltersAndFeeds(
     customGroups: [
       createLineFilter({
         stopId: stopId,
-
-        // TODO: Doesn't work, because Anzac isn't on Sunbury GTFS routes and
-        // vice-versa.
         lineResolution: "next-service-if-applicable",
-
         forceSingleList: true,
       }),
       createDirectionFilter({
