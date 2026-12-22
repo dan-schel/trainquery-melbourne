@@ -5,10 +5,13 @@ import {
 } from "./formalize-stops.js";
 import { createCityLoopDiagramShape } from "./city-loop.js";
 
-export function createLinearDiagram(
-  color: Color,
-  stops: readonly InformalLineDiagramStopConfig[],
-): LineDiagramConfig {
+export function createLinearDiagram({
+  color,
+  stops,
+}: {
+  color: Color;
+  stops: readonly InformalLineDiagramStopConfig[];
+}): LineDiagramConfig {
   return {
     entries: [
       {
@@ -23,10 +26,13 @@ export function createLinearDiagram(
   };
 }
 
-export function createCityLoopDiagram(
-  color: Color,
-  stops: readonly InformalLineDiagramStopConfig[],
-): LineDiagramConfig {
+export function createCityLoopDiagram({
+  color,
+  stops,
+}: {
+  color: Color;
+  stops: readonly InformalLineDiagramStopConfig[];
+}): LineDiagramConfig {
   return {
     entries: [
       {
