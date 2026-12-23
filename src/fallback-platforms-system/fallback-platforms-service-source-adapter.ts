@@ -50,7 +50,7 @@ export class FallbackPlatformsServiceSourceAdapter implements ServiceSource {
   }
 }
 
-export class FallbackPlatformsDepartureIteratorAdapter implements DeparturesIterator {
+class FallbackPlatformsDepartureIteratorAdapter implements DeparturesIterator {
   constructor(
     private readonly _innerIterator: DeparturesIterator,
     private readonly _platformsSystem: FallbackPlatformsSystem,

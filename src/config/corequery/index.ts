@@ -30,7 +30,7 @@ export function createConfigBuilder({
       relayKey: envRelayKey,
       suburbanGtfs: GtfsSystem.build(suburbanGtfsConfig),
       regionalGtfs: GtfsSystem.build(regionalGtfsConfig),
-      fallbackPlatformsSystem: new FallbackPlatformsSystem(),
+      fallbackPlatformsSystem: new FallbackPlatformsSystem(app),
       relayPollIntervalSeconds: 5,
       initialRetryIntervalsSeconds: [5, 60],
     });

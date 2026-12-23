@@ -1,3 +1,4 @@
+import { buildZodTransform } from "@dan-schel/js-utils";
 import z from "zod";
 
 export const scsPlatformsSchema = z.object({
@@ -11,7 +12,9 @@ export const scsPlatformsSchema = z.object({
   1181: z
     .object({
       terminusName: z.string(),
-      scheduledDepartureTime: z.string(),
+      scheduledDepartureTime: z
+        .string()
+        .transform(buildZodTransform((val) => Temporal.Instant.from(val))),
       platform: z.string(),
     })
     .array(),
