@@ -13,6 +13,7 @@ import {
 } from "corequery";
 import { GtfsServiceSource, GtfsSystem } from "corequery-gtfs";
 import type { RelayManager } from "../../relay/relay-manager.js";
+import type { FallbackPlatformsSystem } from "../../fallback-platforms-system/fallback-platforms-system.js";
 
 export function createServiceSources(
   relayManager: RelayManager,
@@ -22,11 +23,13 @@ export function createServiceSources(
       "gtfs-suburban",
       "GTFS (suburban)",
       relayManager.suburbanGtfs,
+      relayManager.fallbackPlatformsSystem,
     ),
     createServiceSource(
       "gtfs-regional",
       "GTFS (regional)",
       relayManager.regionalGtfs,
+      relayManager.fallbackPlatformsSystem,
     ),
   ];
 }
@@ -35,8 +38,9 @@ function createServiceSource(
   sourceId: string,
   name: string,
   gtfsSystem: GtfsSystem,
+  fallbackPlatformsSystem: FallbackPlatformsSystem,
 ): ServiceSource {
-  return new GtfsServiceSource<
+  const gtfsServiceSource = new GtfsServiceSource<
     Departure,
     Service,
     Tags,
@@ -70,4 +74,6 @@ function createServiceSource(
       new EntireVehicleFormsServiceConnection(x),
     buildServiceGenericConnection: (x) => new GenericConnection(x),
   });
+
+  return fallbackPlatformsSystem.wrapServiceSource(gtfsServiceSource);
 }
