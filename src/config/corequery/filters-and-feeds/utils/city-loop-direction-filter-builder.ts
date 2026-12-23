@@ -30,7 +30,7 @@ export const cityLoopDirectionFilterBuilder: DepartureFilterFunctionBuilder<
     // Shouldn't happen, as the "valid items" in the filter are derived from the
     // `cityLoopDirections` const too.
     if (mapping == null) {
-      throw new Error(`Stop ID ${id} considered valid despite no mapping`);
+      throw new Error(`Stop ID ${id} considered valid despite no mapping.`);
     }
 
     return mapping;

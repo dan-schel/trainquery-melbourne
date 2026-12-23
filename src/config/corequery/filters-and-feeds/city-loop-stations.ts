@@ -103,7 +103,7 @@ function formDirectionItems(stopId: number) {
     const stopName = getStopName(directionStopId, stops);
 
     return {
-      name: `Trains towards ${stopName}`,
+      name: `Towards ${stopName}`,
       nameWithinGroup: `Towards ${stopName}`,
       value: directionStopId.toFixed(),
     };

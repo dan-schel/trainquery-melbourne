@@ -15,9 +15,6 @@ async function main() {
     envRelayKey: env.RELAY_KEY,
   });
 
-  // TODO: Need to investigate why frontend version is changing on every
-  // `npm run start`/`npm run dev`. It should remain constant as long as the
-  // corequery version isn't changing and the assets aren't changing.
   const trainquery: Trainquery = new Corequery(buildConfig);
 
   await trainquery.custom.relayManager.init();
@@ -32,5 +29,7 @@ main().catch((error) => {
   process.exit(1);
 });
 
-// TODO: When doing disruption parsing, note that for local development I can experiment with ollama like so:
+// TODO: When doing disruption parsing, note that for local development I can
+// experiment with ollama like so:
+//
 // curl http://localhost:11434/api/generate -d '{"model":"gemma4-26b-8k:latest","prompt":"Hello","stream":false}'

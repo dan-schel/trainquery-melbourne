@@ -8,6 +8,7 @@ import { regionalGtfsConfig, suburbanGtfsConfig } from "../gtfs/index.js";
 import { GtfsSystem } from "corequery-gtfs";
 import { TrainqueryLogger } from "../../logger/trainquery-logger.js";
 import { getViaStringForDeparture } from "./get-via-string-for-departure.js";
+import { FallbackPlatformsSystem } from "../../fallback-platforms-system/fallback-platforms-system.js";
 
 export type CustomContext = {
   readonly trainqueryLogger: TrainqueryLogger;
@@ -29,6 +30,7 @@ export function createConfigBuilder({
       relayKey: envRelayKey,
       suburbanGtfs: GtfsSystem.build(suburbanGtfsConfig),
       regionalGtfs: GtfsSystem.build(regionalGtfsConfig),
+      fallbackPlatformsSystem: new FallbackPlatformsSystem(app),
       relayPollIntervalSeconds: 5,
       initialRetryIntervalsSeconds: [5, 60],
     });
@@ -45,8 +47,6 @@ export function createConfigBuilder({
       assets,
       logger,
 
-      // TODO: Need some way to plug in Southern Cross platform data for
-      // regional services.
       serviceSources: createServiceSources(relayManager),
 
       getViaStringForDeparture: getViaStringForDeparture,
