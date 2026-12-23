@@ -1,5 +1,7 @@
 import {
   automaticLineFilterSortOrder,
+  automaticPositionFilterKey,
+  automaticPositionFilterSortOrder,
   DepartureFilterExpression,
   DepartureFilterExpressionClause,
   LINE_TAG_FILTER_BUILDER,
@@ -11,6 +13,8 @@ import type { CustomContext } from "../index.js";
 import { nonNull } from "@dan-schel/js-utils";
 import { createLineFilter } from "./utils/line-filters.js";
 import * as lineTag from "../lines/line-tags.js";
+import { southernCrossPlatformFilterBuilder } from "./utils/southern-cross-platform-filter-builder.js";
+import { southernCrossPlatforms } from "./utils/southern-cross-platforms.js";
 
 const serviceTypeFilterKey = "service-type";
 
@@ -68,8 +72,23 @@ export function createSouthernCrossFiltersAndFeeds(
         sortOrder: automaticLineFilterSortOrder + 0.5,
       },
 
-      // TODO: Southern Cross needs special platform filters, to combine
-      // platforms 16, 16A, and 16B into a single "Platform 16" filter option.
+      {
+        key: automaticPositionFilterKey,
+        name: "By platform",
+        functionBuilder: southernCrossPlatformFilterBuilder,
+
+        items: Object.entries(southernCrossPlatforms).map(([key]) => ({
+          name: `Platform ${key}`,
+          nameWithinGroup: `${key}`,
+          value: key,
+        })),
+
+        forceSingleList: true,
+        sortOrder: automaticPositionFilterSortOrder,
+        buttonStyle: "large" as const,
+        infoString:
+          "Using these filters will also hide any trains with an unknown platform.",
+      },
     ].filter(nonNull),
   };
 
