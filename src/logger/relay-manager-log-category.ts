@@ -13,6 +13,10 @@ export class RelayManagerLogCategory {
     this._log("Refreshed regional GTFS realtime data.");
   }
 
+  refreshedScsPlatforms() {
+    this._log("Refreshed Southern Cross Station platform data.");
+  }
+
   updateRelayStatusError(error: unknown) {
     this._log(`Error updating relay status: ${this._formatError(error)}`);
   }
@@ -30,6 +34,12 @@ export class RelayManagerLogCategory {
   updateRegionalGtfsRealtimeError(error: unknown) {
     this._log(
       `Error updating regional GTFS realtime data: ${this._formatError(error)}`,
+    );
+  }
+
+  updateScsPlatformsError(error: unknown) {
+    this._log(
+      `Error updating Southern Cross Station platform data: ${this._formatError(error)}`,
     );
   }
 

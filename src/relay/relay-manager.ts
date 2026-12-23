@@ -5,16 +5,19 @@ import { readGtfsCsvs } from "../gtfs/retrieval/schedule/read-gtfs-csvs.js";
 import { fetchGtfsRealtime } from "../gtfs/retrieval/realtime/fetch-gtfs-realtime.js";
 import { itsOk, listifyAnd } from "@dan-schel/js-utils";
 import type { Trainquery } from "../index.js";
+import type { FallbackPlatformsSystem } from "../fallback-platforms-system/fallback-platforms-system.js";
+import { fetchScsPlatforms } from "../fallback-platforms-system/scs-platforms/fetch-scs-platforms.js";
 
 type RelayManagerFields = {
-  app: Trainquery;
-  relayKey: string;
+  readonly app: Trainquery;
+  readonly relayKey: string;
 
-  suburbanGtfs: GtfsSystem;
-  regionalGtfs: GtfsSystem;
+  readonly suburbanGtfs: GtfsSystem;
+  readonly regionalGtfs: GtfsSystem;
+  readonly fallbackPlatformsSystem: FallbackPlatformsSystem;
 
-  relayPollIntervalSeconds: number;
-  initialRetryIntervalsSeconds: number[];
+  readonly relayPollIntervalSeconds: number;
+  readonly initialRetryIntervalsSeconds: number[];
 };
 
 type RelayStatus = z.infer<typeof relayStatusSchema>;
@@ -28,6 +31,9 @@ const relayStatusSchema = z.object({
   gtfsRealtimeRegional: z.object({
     hash: z.string(),
   }),
+  scsPlatforms: z.object({
+    hash: z.string(),
+  }),
 });
 
 // TODO: The hash watcher stuff is a bit of a mess at the moment (i.e. the logic
@@ -36,6 +42,7 @@ const relayStatusSchema = z.object({
 export class RelayManager {
   readonly suburbanGtfs: GtfsSystem;
   readonly regionalGtfs: GtfsSystem;
+  readonly fallbackPlatformsSystem: FallbackPlatformsSystem;
 
   private readonly _app: Trainquery;
   private readonly _relayKey: string;
@@ -48,6 +55,7 @@ export class RelayManager {
   constructor(fields: RelayManagerFields) {
     this.suburbanGtfs = fields.suburbanGtfs;
     this.regionalGtfs = fields.regionalGtfs;
+    this.fallbackPlatformsSystem = fields.fallbackPlatformsSystem;
 
     this._app = fields.app;
     this._relayKey = fields.relayKey;
@@ -79,6 +87,12 @@ export class RelayManager {
         onStartup: () => this._onRegionalGtfsRealtimeStartup(),
         onHashChanged: () => this._onRegionalGtfsRealtimeHashChanged(),
         skipIfUpdated: ["gtfs"],
+      },
+
+      scsPlatforms: {
+        extractHash: (relayStatus) => relayStatus.scsPlatforms.hash,
+        onStartup: () => this._onScsPlatformsStartup(),
+        onHashChanged: () => this._onScsPlatformsHashChanged(),
       },
     });
 
@@ -158,6 +172,16 @@ export class RelayManager {
     await this._withRetries(() => this._updateRegionalGtfsRealtime());
   }
 
+  private _onScsPlatformsHashChanged() {
+    void this._updateScsPlatforms().catch((e) => {
+      this._relayLogger.updateScsPlatformsError(e);
+    });
+  }
+
+  private async _onScsPlatformsStartup() {
+    await this._withRetries(() => this._updateScsPlatforms());
+  }
+
   private async _updateRelayStatus() {
     this._hashWatcher.onNewRelayStatus(await this._fetchRelayStatus());
   }
@@ -192,6 +216,13 @@ export class RelayManager {
 
     this.regionalGtfs.onNewRealtimeData(regionalGtfs);
     this._relayLogger.refreshedRegionalGtfsRealtime();
+  }
+
+  private async _updateScsPlatforms() {
+    const scsPlatforms = await fetchScsPlatforms(this._relayKey);
+
+    this.fallbackPlatformsSystem.onNewScsPlatforms(scsPlatforms);
+    this._relayLogger.refreshedScsPlatforms();
   }
 
   private async _withRetries<T>(fn: () => Promise<T>): Promise<T> {
