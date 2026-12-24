@@ -11,7 +11,7 @@ import type { ScsPlatforms } from "./scs-platforms/scs-platforms-schema.js";
 import * as stop from "../config/corequery/stops/stop-ids.js";
 import type { Trainquery } from "../index.js";
 import { itsOk } from "@dan-schel/js-utils";
-import { platformRulesByStopId } from "./platform-rules/by-stop-id.js";
+import { platformRulesMapping } from "./platform-rules/platform-rules-mapping.js";
 import type { PlatformGuesstimationContext } from "./platform-rules/rules.js";
 
 export class FallbackPlatformsSystem {
@@ -75,17 +75,22 @@ export class FallbackPlatformsSystem {
     // If there's already platform data from GTFS, take that as authoritative.
     if (movement.currentPosition != null) return movement;
 
+    let updatedMovement = movement;
     if (movement.stopId === stop.SOUTHERN_CROSS) {
-      return this._applyPlatformsToMovementAtSouthernCross(movement, context);
+      updatedMovement = this._applyPlatformsToMovementAtSouthernCross(
+        movement,
+        context,
+      );
     }
+    if (updatedMovement.currentPosition != null) return updatedMovement;
 
-    const rule = platformRulesByStopId[movement.stopId];
-    if (rule == null) return movement;
+    const rule = platformRulesMapping[movement.stopId];
+    if (rule == null) return updatedMovement;
 
     const currentPosition = rule(context);
-    if (currentPosition == null) return movement;
+    if (currentPosition == null) return updatedMovement;
 
-    return movement.with({ currentPosition });
+    return updatedMovement.with({ currentPosition });
   }
 
   private _applyPlatformsToMovementAtSouthernCross(

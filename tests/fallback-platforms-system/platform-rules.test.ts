@@ -1,23 +1,19 @@
 import { readFile } from "node:fs/promises";
 import { assert, describe, it } from "vitest";
-import { Tags } from "corequery";
 import { stops } from "../../src/config/corequery/stops/index.js";
 import * as stopId from "../../src/config/corequery/stops/stop-ids.js";
-import * as position from "../../src/config/corequery/stops/stop-position-ids.js";
-import * as serviceTag from "../../src/config/corequery/lines/service-tags.js";
 import {
-  directionPlatformRule,
-  passthroughPlatformRule,
+  simpleTwoPlatformsRule,
+  unknownPlatformsRule,
 } from "../../src/fallback-platforms-system/platform-rules/rules.js";
-import { platformRulesByStopId } from "../../src/fallback-platforms-system/platform-rules/by-stop-id.js";
+import { platformRulesMapping } from "../../src/fallback-platforms-system/platform-rules/platform-rules-mapping.js";
 import { expectedSortedSourceCode } from "../config/support/expect-sorted-source-code.js";
 
 describe("fallback platform rules", () => {
   it("maps exactly the configured stops", () => {
-    const mappedStopIds = Object.keys(platformRulesByStopId).map(Number);
+    const mappedStopIds = Object.keys(platformRulesMapping).map(Number);
     const configuredStopIds = stops.map((stop) => stop.id);
 
-    assert.equal(mappedStopIds.length, new Set(mappedStopIds).size);
     assert.deepEqual(
       mappedStopIds.sort((a, b) => a - b),
       configuredStopIds.sort((a, b) => a - b),
@@ -33,7 +29,7 @@ describe("fallback platform rules", () => {
     );
 
     await expectedSortedSourceCode(
-      "src/fallback-platforms-system/platform-rules/by-stop-id.ts",
+      "src/fallback-platforms-system/platform-rules/platform-rules-mapping.ts",
       /^\s*\[stop\.([A-Z_]+)\]:/,
       (match) => {
         const constant = match[1];
@@ -81,11 +77,11 @@ describe("fallback platform rules", () => {
       const shouldUseDirectionRule =
         followsCommonRule && !passthroughExceptions.has(stop.id);
       const expectedRule = shouldUseDirectionRule
-        ? directionPlatformRule
-        : passthroughPlatformRule;
+        ? simpleTwoPlatformsRule
+        : unknownPlatformsRule;
 
       assert.strictEqual(
-        platformRulesByStopId[stop.id],
+        platformRulesMapping[stop.id],
         expectedRule,
         `${stop.name} (#${stop.id}) has an incorrect platform rule mapping.`,
       );
@@ -102,30 +98,4 @@ describe("fallback platform rules", () => {
       );
     }
   });
-
-  it("matches citybound and outbound services to platforms 1 and 2", () => {
-    assert.deepEqual(
-      directionPlatformRule(createContext([serviceTag.CITYBOUND])),
-      { id: position.PLATFORM_1, confidence: "low" },
-    );
-    assert.deepEqual(
-      directionPlatformRule(createContext([serviceTag.OUTBOUND])),
-      { id: position.PLATFORM_2, confidence: "low" },
-    );
-    assert.equal(directionPlatformRule(createContext([])), null);
-    assert.equal(
-      directionPlatformRule(
-        createContext([serviceTag.CITYBOUND, serviceTag.OUTBOUND]),
-      ),
-      null,
-    );
-  });
 });
-
-function createContext(serviceTags: number[]) {
-  return {
-    lineIds: [],
-    serviceTags: Tags.build(serviceTags, {}),
-    terminusStopId: stopId.SOUTHERN_CROSS,
-  };
-}

@@ -1,11 +1,11 @@
 import * as stop from "../../config/corequery/stops/stop-ids.js";
 import {
-  directionPlatformRule,
-  passthroughPlatformRule,
+  simpleTwoPlatformsRule as directionPlatformRule,
+  unknownPlatformsRule as passthroughPlatformRule,
   type PlatformRule,
 } from "./rules.js";
 
-export const platformRulesByStopId: Record<number, PlatformRule> = {
+export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.AIRCRAFT]: directionPlatformRule,
   [stop.ALAMEIN]: passthroughPlatformRule,
   [stop.ALBION]: directionPlatformRule,

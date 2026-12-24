@@ -6,13 +6,17 @@ export type PlatformGuesstimationContext = {
   lineIds: readonly number[];
   serviceTags: Tags;
   terminusStopId: number;
+
+  // ... and whatever else is needed to accurately guess platforms. Obviously
+  // whatever's put here needs to be available in the lightweight departure, so
+  // that's the main limiting factor.
 };
 
 export type PlatformRule = (
   context: PlatformGuesstimationContext,
 ) => ServicePosition | null;
 
-export const directionPlatformRule: PlatformRule = (context) => {
+export const simpleTwoPlatformsRule: PlatformRule = (context) => {
   const isCitybound = context.serviceTags.has(serviceTag.CITYBOUND);
   const isOutbound = context.serviceTags.has(serviceTag.OUTBOUND);
 
@@ -24,4 +28,4 @@ export const directionPlatformRule: PlatformRule = (context) => {
   };
 };
 
-export const passthroughPlatformRule: PlatformRule = () => null;
+export const unknownPlatformsRule: PlatformRule = () => null;
