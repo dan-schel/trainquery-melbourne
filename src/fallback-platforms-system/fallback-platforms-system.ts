@@ -84,6 +84,8 @@ export class FallbackPlatformsSystem {
     }
     if (updatedMovement.currentPosition != null) return updatedMovement;
 
+    // TODO: Refactor this.
+
     const rule = platformRulesMapping[movement.stopId];
     if (rule == null) return updatedMovement;
 
