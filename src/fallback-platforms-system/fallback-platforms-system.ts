@@ -5,23 +5,14 @@ import type {
   ServiceMovement,
   ServiceServicingMovement,
   ServiceSource,
-  Tags,
 } from "corequery";
 import { FallbackPlatformsServiceSourceAdapter } from "./fallback-platforms-service-source-adapter.js";
 import type { ScsPlatforms } from "./scs-platforms/scs-platforms-schema.js";
 import * as stop from "../config/corequery/stops/stop-ids.js";
 import type { Trainquery } from "../index.js";
 import { itsOk } from "@dan-schel/js-utils";
-
-type PlatformGuesstimationContext = {
-  lineIds: readonly number[];
-  serviceTags: Tags;
-  terminusStopId: number;
-
-  // ... and whatever else is needed to accurately guess platforms. Obviously
-  // whatever's put here needs to be available in the lightweight departure, so
-  // that's the main limiting factor.
-};
+import { platformRulesMapping } from "./platform-rules/platform-rules-mapping.js";
+import type { PlatformGuesstimationContext } from "./platform-rules/rules.js";
 
 export class FallbackPlatformsSystem {
   private _scsPlatforms: ScsPlatforms | null;
@@ -84,12 +75,24 @@ export class FallbackPlatformsSystem {
     // If there's already platform data from GTFS, take that as authoritative.
     if (movement.currentPosition != null) return movement;
 
+    let updatedMovement = movement;
     if (movement.stopId === stop.SOUTHERN_CROSS) {
-      return this._applyPlatformsToMovementAtSouthernCross(movement, context);
+      updatedMovement = this._applyPlatformsToMovementAtSouthernCross(
+        movement,
+        context,
+      );
     }
+    if (updatedMovement.currentPosition != null) return updatedMovement;
 
-    // TODO: Implement rules for other stops, and use low confidence for those.
-    return movement;
+    // TODO: Refactor this.
+
+    const rule = platformRulesMapping[movement.stopId];
+    if (rule == null) return updatedMovement;
+
+    const currentPosition = rule(context);
+    if (currentPosition == null) return updatedMovement;
+
+    return updatedMovement.with({ currentPosition });
   }
 
   private _applyPlatformsToMovementAtSouthernCross(
