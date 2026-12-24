@@ -5,23 +5,14 @@ import type {
   ServiceMovement,
   ServiceServicingMovement,
   ServiceSource,
-  Tags,
 } from "corequery";
 import { FallbackPlatformsServiceSourceAdapter } from "./fallback-platforms-service-source-adapter.js";
 import type { ScsPlatforms } from "./scs-platforms/scs-platforms-schema.js";
 import * as stop from "../config/corequery/stops/stop-ids.js";
 import type { Trainquery } from "../index.js";
 import { itsOk } from "@dan-schel/js-utils";
-
-type PlatformGuesstimationContext = {
-  lineIds: readonly number[];
-  serviceTags: Tags;
-  terminusStopId: number;
-
-  // ... and whatever else is needed to accurately guess platforms. Obviously
-  // whatever's put here needs to be available in the lightweight departure, so
-  // that's the main limiting factor.
-};
+import { platformRulesByStopId } from "./platform-rules/by-stop-id.js";
+import type { PlatformGuesstimationContext } from "./platform-rules/rules.js";
 
 export class FallbackPlatformsSystem {
   private _scsPlatforms: ScsPlatforms | null;
@@ -88,8 +79,13 @@ export class FallbackPlatformsSystem {
       return this._applyPlatformsToMovementAtSouthernCross(movement, context);
     }
 
-    // TODO: Implement rules for other stops, and use low confidence for those.
-    return movement;
+    const rule = platformRulesByStopId[movement.stopId];
+    if (rule == null) return movement;
+
+    const currentPosition = rule(context);
+    if (currentPosition == null) return movement;
+
+    return movement.with({ currentPosition });
   }
 
   private _applyPlatformsToMovementAtSouthernCross(
