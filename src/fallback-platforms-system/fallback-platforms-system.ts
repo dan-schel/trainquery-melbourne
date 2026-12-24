@@ -3,6 +3,7 @@ import type {
   LightweightDeparture,
   Service,
   ServiceMovement,
+  ServicePosition,
   ServiceServicingMovement,
   ServiceSource,
 } from "corequery";
@@ -87,12 +88,19 @@ export class FallbackPlatformsSystem {
     // TODO: Refactor this.
 
     const rule = platformRulesMapping[movement.stopId];
-    if (rule == null) return updatedMovement;
-
-    const currentPosition = rule(context);
+    const currentPosition =
+      rule?.(context) ?? this._getSinglePlatformPosition(movement.stopId);
     if (currentPosition == null) return updatedMovement;
 
     return updatedMovement.with({ currentPosition });
+  }
+
+  private _getSinglePlatformPosition(stopId: number): ServicePosition | null {
+    const positions = this._app.stops.require(stopId).positions;
+    const [only] = positions;
+    if (positions.length !== 1 || only == null) return null;
+
+    return { id: only.id, confidence: "low" };
   }
 
   private _applyPlatformsToMovementAtSouthernCross(
