@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { assert, describe, it } from "vitest";
+import { itsOk } from "@dan-schel/js-utils";
 import { stops } from "../../src/config/corequery/stops/index.js";
 import * as stopId from "../../src/config/corequery/stops/stop-ids.js";
 import {
@@ -21,24 +22,10 @@ describe("fallback platform rules", () => {
   });
 
   it("lists stops alphabetically", async () => {
-    const stopNamesByConstant = new Map(
-      Object.entries(stopId).map(([constant, id]) => [
-        constant,
-        stops.find((stop) => stop.id === id)?.name,
-      ]),
-    );
-
     await expectedSortedSourceCode(
       "src/fallback-platforms-system/platform-rules/platform-rules-mapping.ts",
       /^\s*\[stop\.([A-Z_]+)\]:/,
-      (match) => {
-        const constant = match[1];
-        if (constant == null) throw new Error("Missing stop constant.");
-        const name = stopNamesByConstant.get(constant);
-        if (name == null)
-          throw new Error(`No configured stop for ${constant}.`);
-        return name;
-      },
+      (match) => itsOk(match[1]),
     );
   });
 
