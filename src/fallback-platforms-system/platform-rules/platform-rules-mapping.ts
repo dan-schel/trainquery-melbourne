@@ -1,6 +1,9 @@
 import * as stop from "../../config/corequery/stops/stop-ids.js";
 import { cityLoopPlatformsRule } from "./rules/city-loop-platforms.js";
-import { singlePlatformRule } from "./rules/single-platform.js";
+import {
+  singlePlatformRule,
+  singlePlatformRulePlatform2,
+} from "./rules/single-platform.js";
 import { simpleTwoPlatformsRule } from "./rules/simple-two-platforms.js";
 import { unknownPlatformsRule } from "./rules/unknown-platforms.js";
 import type { PlatformRule } from "./types.js";
@@ -9,12 +12,12 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.AIRCRAFT]: simpleTwoPlatformsRule,
   [stop.ALAMEIN]: singlePlatformRule,
   [stop.ALBION]: simpleTwoPlatformsRule,
-  [stop.ALBURY]: unknownPlatformsRule,
+  [stop.ALBURY]: singlePlatformRulePlatform2,
   [stop.ALPHINGTON]: simpleTwoPlatformsRule,
   [stop.ALTONA]: singlePlatformRule,
   [stop.ANSTEY]: simpleTwoPlatformsRule,
   [stop.ANZAC]: unknownPlatformsRule,
-  [stop.ARARAT]: unknownPlatformsRule,
+  [stop.ARARAT]: singlePlatformRulePlatform2,
   [stop.ARDEER]: simpleTwoPlatformsRule,
   [stop.ARDEN]: unknownPlatformsRule,
   [stop.ARMADALE]: unknownPlatformsRule,

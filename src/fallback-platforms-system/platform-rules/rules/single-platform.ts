@@ -7,3 +7,10 @@ export const singlePlatformRule: PlatformRule = () => {
     confidence: "low",
   };
 };
+
+export const singlePlatformRulePlatform2: PlatformRule = () => {
+  return {
+    id: position.PLATFORM_2,
+    confidence: "low",
+  };
+};
