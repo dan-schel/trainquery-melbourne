@@ -1,9 +1,8 @@
 import * as stop from "../../config/corequery/stops/stop-ids.js";
-import {
-  simpleTwoPlatformsRule,
-  unknownPlatformsRule,
-  type PlatformRule,
-} from "./rules.js";
+import { cityLoopPlatformsRule } from "./rules/city-loop-platforms.js";
+import { simpleTwoPlatformsRule } from "./rules/simple-two-platforms.js";
+import { unknownPlatformsRule } from "./rules/unknown-platforms.js";
+import type { PlatformRule } from "./types.js";
 
 export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.AIRCRAFT]: simpleTwoPlatformsRule,
@@ -109,7 +108,7 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.FAIRFIELD]: simpleTwoPlatformsRule,
   [stop.FAWKNER]: simpleTwoPlatformsRule,
   [stop.FERNTREE_GULLY]: simpleTwoPlatformsRule,
-  [stop.FLAGSTAFF]: unknownPlatformsRule,
+  [stop.FLAGSTAFF]: cityLoopPlatformsRule,
   [stop.FLEMINGTON_BRIDGE]: simpleTwoPlatformsRule,
   [stop.FLEMINGTON_RACECOURSE]: unknownPlatformsRule,
   [stop.FLINDERS_STREET]: unknownPlatformsRule,
@@ -180,7 +179,7 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.MARSHALL]: unknownPlatformsRule,
   [stop.MARYBOROUGH]: unknownPlatformsRule,
   [stop.MCKINNON]: unknownPlatformsRule,
-  [stop.MELBOURNE_CENTRAL]: unknownPlatformsRule,
+  [stop.MELBOURNE_CENTRAL]: cityLoopPlatformsRule,
   [stop.MELTON]: simpleTwoPlatformsRule,
   [stop.MENTONE]: simpleTwoPlatformsRule,
   [stop.MERINDA_PARK]: simpleTwoPlatformsRule,
@@ -225,7 +224,7 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.PAKENHAM]: simpleTwoPlatformsRule,
   [stop.PARKDALE]: simpleTwoPlatformsRule,
   [stop.PARKVILLE]: unknownPlatformsRule,
-  [stop.PARLIAMENT]: unknownPlatformsRule,
+  [stop.PARLIAMENT]: cityLoopPlatformsRule,
   [stop.PASCOE_VALE]: simpleTwoPlatformsRule,
   [stop.PATTERSON]: unknownPlatformsRule,
   [stop.PRAHRAN]: simpleTwoPlatformsRule,

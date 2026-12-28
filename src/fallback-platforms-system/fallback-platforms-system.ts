@@ -12,7 +12,7 @@ import * as stop from "../config/corequery/stops/stop-ids.js";
 import type { Trainquery } from "../index.js";
 import { itsOk } from "@dan-schel/js-utils";
 import { platformRulesMapping } from "./platform-rules/platform-rules-mapping.js";
-import type { PlatformGuesstimationContext } from "./platform-rules/rules.js";
+import type { PlatformGuesstimationContext } from "./platform-rules/types.js";
 
 export class FallbackPlatformsSystem {
   private _scsPlatforms: ScsPlatforms | null;
