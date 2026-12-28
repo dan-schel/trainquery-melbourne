@@ -25,7 +25,7 @@ import { lineTagSuccession } from "../../../config/corequery/lines/line-tag-succ
 //   },
 // };
 
-type LineTagMapping = Record<number, number | Record<number, number>>;
+export type LineTagMapping = Record<number, number | Record<number, number>>;
 type LineMapping = Record<number, number | Record<number, number>>;
 
 export function buildLineTagServiceTagRule(
@@ -64,7 +64,7 @@ export function buildLineTagServiceTagRule(
   };
 }
 
-function convertToLineMapping(mapping: LineTagMapping): LineMapping {
+export function convertToLineMapping(mapping: LineTagMapping): LineMapping {
   const result: LineMapping = {};
 
   for (const [lineTagStr, value] of Object.entries(mapping)) {
