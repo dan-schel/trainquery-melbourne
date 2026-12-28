@@ -23,10 +23,15 @@ const allRoutes = Object.entries(lineRoutesMapping).flatMap(
   },
 );
 
-export function assertEveryRouteCovered(
-  mapping: LineTagMapping,
-  rule: PlatformRule,
-) {
+export function assertEveryRouteCovered({
+  mapping,
+  rule,
+  exemptions = {},
+}: {
+  mapping: LineTagMapping;
+  rule: PlatformRule;
+  exemptions?: Readonly<Record<number, readonly number[]>>;
+}) {
   const lineMapping = convertToLineMapping(mapping);
 
   for (const stopId of getStopsUsingRule(rule)) {
@@ -35,6 +40,9 @@ export function assertEveryRouteCovered(
     );
 
     for (const route of routesThroughStop) {
+      const isExempted = exemptions[route.lineId]?.includes(stopId) ?? false;
+      if (isExempted) continue;
+
       const innerMapping = lineMapping[route.lineId];
       assert(
         innerMapping != null,

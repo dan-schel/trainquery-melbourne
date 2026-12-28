@@ -6,20 +6,28 @@ import {
   getStopsUsingRule,
 } from "./utils.js";
 import { stops } from "../../../src/config/corequery/stops/index.js";
-import * as position from "../../../src/config/corequery/stops/stop-position-ids.js";
 import {
   caulfieldToHawksburnPlatformsMapping,
   caulfieldToHawksburnPlatformsRule,
   cityLoopPlatformsMapping,
   cityLoopPlatformsRule,
+  footscrayPlatformsMapping,
+  footscrayPlatformsRule,
   metroTunnelPlatformsMapping,
   metroTunnelPlatformsRule,
+  northMelbournePlatformsMapping,
+  northMelbournePlatformsRule,
   simpleTwoPlatformsMapping,
   simpleTwoPlatformsRule,
   singlePlatformRule,
   singlePlatformRulePlatform2,
+  sunshinePlatformsMapping,
+  sunshinePlatformsRule,
   unknownPlatformsRule,
 } from "../../../src/fallback-platforms-system/platform-rules/rules.js";
+import * as line from "../../../src/config/corequery/lines/line-ids.js";
+import * as stop from "../../../src/config/corequery/stops/stop-ids.js";
+import * as position from "../../../src/config/corequery/stops/stop-position-ids.js";
 
 describe("unknownPlatformsRule", () => {
   const stopsUsingRule = getStopsUsingRule(unknownPlatformsRule);
@@ -100,9 +108,29 @@ describe.each([
     mapping: caulfieldToHawksburnPlatformsMapping,
     rule: caulfieldToHawksburnPlatformsRule,
   },
-])("$name", ({ mapping, rule }) => {
+  {
+    name: "footscrayPlatformsRule",
+    mapping: footscrayPlatformsMapping,
+    rule: footscrayPlatformsRule,
+  },
+  {
+    name: "northMelbournePlatformsRule",
+    mapping: northMelbournePlatformsMapping,
+    rule: northMelbournePlatformsRule,
+    exemptions: {
+      [line.BALLARAT]: [stop.NORTH_MELBOURNE],
+      [line.BENDIGO]: [stop.NORTH_MELBOURNE],
+      [line.GEELONG]: [stop.NORTH_MELBOURNE],
+    },
+  },
+  {
+    name: "sunshinePlatformsRule",
+    mapping: sunshinePlatformsMapping,
+    rule: sunshinePlatformsRule,
+  },
+])("$name", ({ mapping, rule, exemptions }) => {
   it("covers every route", () => {
-    assertEveryRouteCovered(mapping, rule);
+    assertEveryRouteCovered({ mapping, rule, exemptions });
   });
 
   it("covers every platform", () => {

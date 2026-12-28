@@ -37,16 +37,15 @@ export const [simpleTwoPlatformsMapping, simpleTwoPlatformsRule] =
 
 export const [cityLoopPlatformsMapping, cityLoopPlatformsRule] =
   buildLineTagServiceTagRule({
-    [lineTag.CLIFTON_HILL_CITY_CIRCLE_LOOP]: position.PLATFORM_1,
-    [lineTag.CAULFIELD_LOOP]: position.PLATFORM_2,
-    [lineTag.NORTHERN_LOOP]: position.PLATFORM_3,
-    [lineTag.BURNLEY_LOOP]: position.PLATFORM_4,
+    [lineTag.USES_CLIFTON_HILL_CITY_CIRCLE_LOOP]: position.PLATFORM_1,
+    [lineTag.USES_CAULFIELD_LOOP]: position.PLATFORM_2,
+    [lineTag.USES_NORTHERN_LOOP]: position.PLATFORM_3,
+    [lineTag.USES_BURNLEY_LOOP]: position.PLATFORM_4,
   });
 
 export const [metroTunnelPlatformsMapping, metroTunnelPlatformsRule] =
   buildLineTagServiceTagRule({
-    // TODO: Kinda need an "all" line tag?
-    [lineTag.SUBURBAN]: {
+    [lineTag.METRO_TUNNEL]: {
       [serviceTag.WESTBOUND]: position.PLATFORM_1,
       [serviceTag.EASTBOUND]: position.PLATFORM_2,
     },
@@ -57,14 +56,58 @@ export const [
   caulfieldToHawksburnPlatformsRule,
 ] = buildLineTagServiceTagRule({
   // i.e. the Frankston line tracks.
-  [lineTag.CAULFIELD_THROUGH_LINES]: {
+  [lineTag.USES_CAULFIELD_THROUGH_LINES]: {
     [serviceTag.CITYBOUND]: position.PLATFORM_1,
     [serviceTag.OUTBOUND]: position.PLATFORM_2,
   },
 
   // i.e. the Pakenham/Cranbourne line tracks.
-  [lineTag.CAULFIELD_LOCAL_LINES]: {
+  [lineTag.USES_CAULFIELD_LOCAL_LINES]: {
     [serviceTag.CITYBOUND]: position.PLATFORM_3,
     [serviceTag.OUTBOUND]: position.PLATFORM_4,
   },
 });
+
+export const [footscrayPlatformsMapping, footscrayPlatformsRule] =
+  buildLineTagServiceTagRule({
+    [lineTag.METRO_TUNNEL]: {
+      [serviceTag.WESTBOUND]: position.PLATFORM_1,
+      [serviceTag.EASTBOUND]: position.PLATFORM_2,
+    },
+    [lineTag.REGIONAL]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_3,
+      [serviceTag.OUTBOUND]: position.PLATFORM_4,
+    },
+    [lineTag.USES_THROUGH_SUBURBAN_LINES]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_5,
+      [serviceTag.OUTBOUND]: position.PLATFORM_6,
+    },
+  });
+
+export const [northMelbournePlatformsMapping, northMelbournePlatformsRule] =
+  buildLineTagServiceTagRule({
+    [lineTag.USES_EAST_SUBURBAN_LINES]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_1,
+      [serviceTag.OUTBOUND]: position.PLATFORM_2,
+    },
+    [lineTag.USES_MAIN_SUBURBAN_LINES]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_3,
+      [serviceTag.OUTBOUND]: position.PLATFORM_4,
+    },
+    [lineTag.USES_THROUGH_SUBURBAN_LINES]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_5,
+      [serviceTag.OUTBOUND]: position.PLATFORM_6,
+    },
+  });
+
+export const [sunshinePlatformsMapping, sunshinePlatformsRule] =
+  buildLineTagServiceTagRule({
+    [lineTag.SUBURBAN]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_1,
+      [serviceTag.OUTBOUND]: position.PLATFORM_2,
+    },
+    [lineTag.REGIONAL]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_3,
+      [serviceTag.OUTBOUND]: position.PLATFORM_4,
+    },
+  });
