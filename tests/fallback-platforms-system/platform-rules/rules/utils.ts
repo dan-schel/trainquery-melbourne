@@ -5,5 +5,6 @@ import type { PlatformRule } from "../../../../src/fallback-platforms-system/pla
 export function getStopsUsingRule(rule: PlatformRule): readonly number[] {
   return Object.entries(platformRulesMapping)
     .filter(([, r]) => r === rule)
-    .map(([stopId]) => parseIntThrow(stopId));
+    .map(([stopId]) => parseIntThrow(stopId))
+    .sort((a, b) => a - b);
 }
