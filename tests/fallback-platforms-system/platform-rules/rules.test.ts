@@ -4,10 +4,12 @@ import {
   assertEveryPlatformCovered,
   assertEveryRouteCovered,
   getStopsUsingRule,
-} from "./rules/utils.js";
+} from "./utils.js";
 import { stops } from "../../../src/config/corequery/stops/index.js";
 import * as position from "../../../src/config/corequery/stops/stop-position-ids.js";
 import {
+  caulfieldToHawksburnPlatformsMapping,
+  caulfieldToHawksburnPlatformsRule,
   cityLoopPlatformsMapping,
   cityLoopPlatformsRule,
   metroTunnelPlatformsMapping,
@@ -19,42 +21,25 @@ import {
   unknownPlatformsRule,
 } from "../../../src/fallback-platforms-system/platform-rules/rules.js";
 
-describe("cityLoopPlatformsRule", () => {
-  it("covers every route", () => {
-    assertEveryRouteCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
-  });
+describe("unknownPlatformsRule", () => {
+  const stopsUsingRule = getStopsUsingRule(unknownPlatformsRule);
 
-  it("covers every platform", () => {
-    assertEveryPlatformCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
-  });
-});
+  it("is not assigned to any stop with only a single platform", () => {
+    // At first glance this seems to duplicate the tests above for the single
+    // platform rules, but those tests check exactly that the stop has only a
+    // certain platform ID (e.g. "Platform 1"), whereas this is testing for any
+    // stop with a single platform, regardless of platform ID.
 
-describe("metroTunnelPlatformsRule", () => {
-  it("covers every route", () => {
-    assertEveryRouteCovered(
-      metroTunnelPlatformsMapping,
-      metroTunnelPlatformsRule,
+    const stopsWithSinglePlatform = stops
+      .filter((s) => s.positions.length === 1)
+      .map((s) => s.id)
+      .sort((a, b) => a - b);
+
+    const misconfiguredStops = stopsUsingRule.filter((s) =>
+      stopsWithSinglePlatform.includes(s),
     );
-  });
 
-  it("covers every platform", () => {
-    assertEveryPlatformCovered(
-      metroTunnelPlatformsMapping,
-      metroTunnelPlatformsRule,
-    );
-  });
-});
-
-describe("simpleTwoPlatformsRule", () => {
-  it("covers every route", () => {
-    assertEveryRouteCovered(simpleTwoPlatformsMapping, simpleTwoPlatformsRule);
-  });
-
-  it("covers every platform", () => {
-    assertEveryPlatformCovered(
-      simpleTwoPlatformsMapping,
-      simpleTwoPlatformsRule,
-    );
+    expect(misconfiguredStops).toEqual([]);
   });
 });
 
@@ -94,24 +79,57 @@ describe("singlePlatformRulePlatform2", () => {
   });
 });
 
-describe("unknownPlatformsRule", () => {
-  const stopsUsingRule = getStopsUsingRule(unknownPlatformsRule);
+describe("simpleTwoPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(simpleTwoPlatformsMapping, simpleTwoPlatformsRule);
+  });
 
-  it("is not assigned to any stop with only a single platform", () => {
-    // At first glance this seems to duplicate the tests above for the single
-    // platform rules, but those tests check exactly that the stop has only a
-    // certain platform ID (e.g. "Platform 1"), whereas this is testing for any
-    // stop with a single platform, regardless of platform ID.
-
-    const stopsWithSinglePlatform = stops
-      .filter((s) => s.positions.length === 1)
-      .map((s) => s.id)
-      .sort((a, b) => a - b);
-
-    const misconfiguredStops = stopsUsingRule.filter((s) =>
-      stopsWithSinglePlatform.includes(s),
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(
+      simpleTwoPlatformsMapping,
+      simpleTwoPlatformsRule,
     );
+  });
+});
 
-    expect(misconfiguredStops).toEqual([]);
+describe("cityLoopPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
+  });
+
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
+  });
+});
+
+describe("metroTunnelPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(
+      metroTunnelPlatformsMapping,
+      metroTunnelPlatformsRule,
+    );
+  });
+
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(
+      metroTunnelPlatformsMapping,
+      metroTunnelPlatformsRule,
+    );
+  });
+});
+
+describe("caulfieldToHawksburnPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(
+      caulfieldToHawksburnPlatformsMapping,
+      caulfieldToHawksburnPlatformsRule,
+    );
+  });
+
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(
+      caulfieldToHawksburnPlatformsMapping,
+      caulfieldToHawksburnPlatformsRule,
+    );
   });
 });

@@ -1,8 +1,39 @@
-import { buildLineTagServiceTagRule } from "./rules/line-tag-service-tag-rule.js";
+import { buildLineTagServiceTagRule } from "./build-line-tag-service-tag-rule.js";
 import * as position from "../../config/corequery/stops/stop-position-ids.js";
 import * as lineTag from "../../config/corequery/lines/line-tags.js";
 import * as serviceTag from "../../config/corequery/lines/service-tags.js";
 import type { PlatformRule } from "./types.js";
+
+export const unknownPlatformsRule: PlatformRule = () => null;
+
+export const singlePlatformRule: PlatformRule = () => {
+  return {
+    id: position.PLATFORM_1,
+    confidence: "low",
+  };
+};
+
+// Albury and Ararat have two platforms, and V/Line services always use platform
+// 2, while platform 1 is for interstate trains.
+export const singlePlatformRulePlatform2: PlatformRule = () => {
+  return {
+    id: position.PLATFORM_2,
+    confidence: "low",
+  };
+};
+
+export const [simpleTwoPlatformsMapping, simpleTwoPlatformsRule] =
+  buildLineTagServiceTagRule({
+    // TODO: Kinda need an "all" line tag?
+    [lineTag.SUBURBAN]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_1,
+      [serviceTag.OUTBOUND]: position.PLATFORM_2,
+    },
+    [lineTag.REGIONAL]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_1,
+      [serviceTag.OUTBOUND]: position.PLATFORM_2,
+    },
+  });
 
 export const [cityLoopPlatformsMapping, cityLoopPlatformsRule] =
   buildLineTagServiceTagRule({
@@ -21,31 +52,19 @@ export const [metroTunnelPlatformsMapping, metroTunnelPlatformsRule] =
     },
   });
 
-export const [simpleTwoPlatformsMapping, simpleTwoPlatformsRule] =
-  buildLineTagServiceTagRule({
-    // TODO: Kinda need an "all" line tag?
-    [lineTag.SUBURBAN]: {
-      [serviceTag.CITYBOUND]: position.PLATFORM_1,
-      [serviceTag.OUTBOUND]: position.PLATFORM_2,
-    },
-    [lineTag.REGIONAL]: {
-      [serviceTag.CITYBOUND]: position.PLATFORM_1,
-      [serviceTag.OUTBOUND]: position.PLATFORM_2,
-    },
-  });
+export const [
+  caulfieldToHawksburnPlatformsMapping,
+  caulfieldToHawksburnPlatformsRule,
+] = buildLineTagServiceTagRule({
+  // i.e. the Frankston line tracks.
+  [lineTag.CAULFIELD_THROUGH_LINES]: {
+    [serviceTag.CITYBOUND]: position.PLATFORM_1,
+    [serviceTag.OUTBOUND]: position.PLATFORM_2,
+  },
 
-export const singlePlatformRule: PlatformRule = () => {
-  return {
-    id: position.PLATFORM_1,
-    confidence: "low",
-  };
-};
-
-export const singlePlatformRulePlatform2: PlatformRule = () => {
-  return {
-    id: position.PLATFORM_2,
-    confidence: "low",
-  };
-};
-
-export const unknownPlatformsRule: PlatformRule = () => null;
+  // i.e. the Pakenham/Cranbourne line tracks.
+  [lineTag.CAULFIELD_LOCAL_LINES]: {
+    [serviceTag.CITYBOUND]: position.PLATFORM_3,
+    [serviceTag.OUTBOUND]: position.PLATFORM_4,
+  },
+});

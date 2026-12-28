@@ -1,16 +1,16 @@
 import { arraysMatch, parseIntThrow } from "@dan-schel/js-utils";
 
 import { assert } from "vitest";
-import { lineRoutesMapping } from "../../../../src/config/gtfs/line-routes-mapping.js";
-import { platformRulesMapping } from "../../../../src/fallback-platforms-system/platform-rules/platform-rules-mapping.js";
+import { lineRoutesMapping } from "../../../src/config/gtfs/line-routes-mapping.js";
+import { platformRulesMapping } from "../../../src/fallback-platforms-system/platform-rules/platform-rules-mapping.js";
 import {
   convertToLineMapping,
   type LineTagMapping,
-} from "../../../../src/fallback-platforms-system/platform-rules/rules/line-tag-service-tag-rule.js";
-import type { PlatformRule } from "../../../../src/fallback-platforms-system/platform-rules/types.js";
+} from "../../../src/fallback-platforms-system/platform-rules/build-line-tag-service-tag-rule.js";
+import type { PlatformRule } from "../../../src/fallback-platforms-system/platform-rules/types.js";
 import { Tags } from "corequery";
-import { serviceTagSuccession } from "../../../../src/config/corequery/lines/service-tag-succession.js";
-import { stops } from "../../../../src/config/corequery/stops/index.js";
+import { serviceTagSuccession } from "../../../src/config/corequery/lines/service-tag-succession.js";
+import { stops } from "../../../src/config/corequery/stops/index.js";
 
 const allRoutes = Object.entries(lineRoutesMapping).flatMap(
   ([lineIdStr, routes]) => {
