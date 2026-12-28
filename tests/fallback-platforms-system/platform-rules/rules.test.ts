@@ -1,0 +1,117 @@
+import { arraysMatch } from "@dan-schel/js-utils";
+import { describe, expect, it } from "vitest";
+import {
+  assertEveryPlatformCovered,
+  assertEveryRouteCovered,
+  getStopsUsingRule,
+} from "./rules/utils.js";
+import { stops } from "../../../src/config/corequery/stops/index.js";
+import * as position from "../../../src/config/corequery/stops/stop-position-ids.js";
+import {
+  cityLoopPlatformsMapping,
+  cityLoopPlatformsRule,
+  metroTunnelPlatformsMapping,
+  metroTunnelPlatformsRule,
+  simpleTwoPlatformsMapping,
+  simpleTwoPlatformsRule,
+  singlePlatformRule,
+  singlePlatformRulePlatform2,
+  unknownPlatformsRule,
+} from "../../../src/fallback-platforms-system/platform-rules/rules.js";
+
+describe("cityLoopPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
+  });
+
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
+  });
+});
+
+describe("metroTunnelPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(
+      metroTunnelPlatformsMapping,
+      metroTunnelPlatformsRule,
+    );
+  });
+
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(
+      metroTunnelPlatformsMapping,
+      metroTunnelPlatformsRule,
+    );
+  });
+});
+
+describe("simpleTwoPlatformsRule", () => {
+  it("covers every route", () => {
+    assertEveryRouteCovered(simpleTwoPlatformsMapping, simpleTwoPlatformsRule);
+  });
+
+  it("covers every platform", () => {
+    assertEveryPlatformCovered(
+      simpleTwoPlatformsMapping,
+      simpleTwoPlatformsRule,
+    );
+  });
+});
+
+describe("singlePlatformRule", () => {
+  const stopsUsingRule = getStopsUsingRule(singlePlatformRule);
+
+  it("is assigned to a stop if and only if it has a single platform, platform 1", () => {
+    const stopsWithSinglePlatform = stops
+      .filter((s) =>
+        arraysMatch(
+          s.positions.map((p) => p.stopPositionId),
+          [position.PLATFORM_1],
+        ),
+      )
+      .map((s) => s.id)
+      .sort((a, b) => a - b);
+
+    expect(stopsUsingRule).toEqual(stopsWithSinglePlatform);
+  });
+});
+
+describe("singlePlatformRulePlatform2", () => {
+  const stopsUsingRule = getStopsUsingRule(singlePlatformRulePlatform2);
+
+  it("is assigned to a stop if and only if it has a single platform, platform 2", () => {
+    const stopsWithSinglePlatform = stops
+      .filter((s) =>
+        arraysMatch(
+          s.positions.map((p) => p.stopPositionId),
+          [position.PLATFORM_2],
+        ),
+      )
+      .map((s) => s.id)
+      .sort((a, b) => a - b);
+
+    expect(stopsUsingRule).toEqual(stopsWithSinglePlatform);
+  });
+});
+
+describe("unknownPlatformsRule", () => {
+  const stopsUsingRule = getStopsUsingRule(unknownPlatformsRule);
+
+  it("is not assigned to any stop with only a single platform", () => {
+    // At first glance this seems to duplicate the tests above for the single
+    // platform rules, but those tests check exactly that the stop has only a
+    // certain platform ID (e.g. "Platform 1"), whereas this is testing for any
+    // stop with a single platform, regardless of platform ID.
+
+    const stopsWithSinglePlatform = stops
+      .filter((s) => s.positions.length === 1)
+      .map((s) => s.id)
+      .sort((a, b) => a - b);
+
+    const misconfiguredStops = stopsUsingRule.filter((s) =>
+      stopsWithSinglePlatform.includes(s),
+    );
+
+    expect(misconfiguredStops).toEqual([]);
+  });
+});
