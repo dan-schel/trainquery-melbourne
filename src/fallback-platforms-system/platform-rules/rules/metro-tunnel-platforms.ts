@@ -1,15 +1,13 @@
-import type { PlatformRule } from "../types.js";
 import * as position from "../../../config/corequery/stops/stop-position-ids.js";
 import * as serviceTag from "../../../config/corequery/lines/service-tags.js";
+import * as lineTag from "../../../config/corequery/lines/line-tags.js";
+import { buildLineTagServiceTagRule } from "./line-tag-service-tag-rule.js";
 
-export const metroTunnelPlatformsRule: PlatformRule = (context) => {
-  const isEastbound = context.serviceTags.has(serviceTag.EASTBOUND);
-  const isWestbound = context.serviceTags.has(serviceTag.WESTBOUND);
-
-  if (isEastbound === isWestbound) return null;
-
-  return {
-    id: isWestbound ? position.PLATFORM_1 : position.PLATFORM_2,
-    confidence: "low",
-  };
-};
+export const [metroTunnelPlatformsMapping, metroTunnelPlatformsRule] =
+  buildLineTagServiceTagRule({
+    // TODO: Kinda need an "all" line tag?
+    [lineTag.SUBURBAN]: {
+      [serviceTag.WESTBOUND]: position.PLATFORM_1,
+      [serviceTag.EASTBOUND]: position.PLATFORM_2,
+    },
+  });

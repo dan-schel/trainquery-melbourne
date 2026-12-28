@@ -28,12 +28,10 @@ import { lineTagSuccession } from "../../../config/corequery/lines/line-tag-succ
 export type LineTagMapping = Record<number, number | Record<number, number>>;
 type LineMapping = Record<number, number | Record<number, number>>;
 
-export function buildLineTagServiceTagRule(
-  mapping: LineTagMapping,
-): PlatformRule {
+export function buildLineTagServiceTagRule(mapping: LineTagMapping) {
   const lineMapping = convertToLineMapping(mapping);
 
-  return (context: PlatformGuesstimationContext) => {
+  const rule: PlatformRule = (context: PlatformGuesstimationContext) => {
     const answers = context.lineIds.flatMap((x) => {
       const innerMapping = lineMapping[x];
       if (innerMapping == null) return [];
@@ -62,6 +60,8 @@ export function buildLineTagServiceTagRule(
 
     return null;
   };
+
+  return [mapping, rule] as const;
 }
 
 export function convertToLineMapping(mapping: LineTagMapping): LineMapping {

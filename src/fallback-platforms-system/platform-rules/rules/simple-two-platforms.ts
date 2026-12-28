@@ -1,15 +1,17 @@
-import type { PlatformRule } from "../types.js";
 import * as position from "../../../config/corequery/stops/stop-position-ids.js";
 import * as serviceTag from "../../../config/corequery/lines/service-tags.js";
+import * as lineTag from "../../../config/corequery/lines/line-tags.js";
+import { buildLineTagServiceTagRule } from "./line-tag-service-tag-rule.js";
 
-export const simpleTwoPlatformsRule: PlatformRule = (context) => {
-  const isCitybound = context.serviceTags.has(serviceTag.CITYBOUND);
-  const isOutbound = context.serviceTags.has(serviceTag.OUTBOUND);
-
-  if (isCitybound === isOutbound) return null;
-
-  return {
-    id: isCitybound ? position.PLATFORM_1 : position.PLATFORM_2,
-    confidence: "low",
-  };
-};
+export const [simpleTwoPlatformsMapping, simpleTwoPlatformsRule] =
+  buildLineTagServiceTagRule({
+    // TODO: Kinda need an "all" line tag?
+    [lineTag.SUBURBAN]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_1,
+      [serviceTag.OUTBOUND]: position.PLATFORM_2,
+    },
+    [lineTag.REGIONAL]: {
+      [serviceTag.CITYBOUND]: position.PLATFORM_1,
+      [serviceTag.OUTBOUND]: position.PLATFORM_2,
+    },
+  });
