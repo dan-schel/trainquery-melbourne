@@ -8,11 +8,11 @@ import type {
 } from "corequery";
 import { FallbackPlatformsServiceSourceAdapter } from "./fallback-platforms-service-source-adapter.js";
 import type { ScsPlatforms } from "./scs-platforms/scs-platforms-schema.js";
-import * as stop from "../config/corequery/stops/stop-ids.js";
 import type { Trainquery } from "../index.js";
 import { itsOk } from "@dan-schel/js-utils";
 import { platformRulesMapping } from "./platform-rules/platform-rules-mapping.js";
 import type { PlatformGuesstimationContext } from "./platform-rules/types.js";
+import { SOUTHERN_CROSS } from "../config/corequery/stops/stop-ids.js";
 
 export class FallbackPlatformsSystem {
   private _scsPlatforms: ScsPlatforms | null;
@@ -72,33 +72,29 @@ export class FallbackPlatformsSystem {
     movement: ServiceServicingMovement,
     context: PlatformGuesstimationContext,
   ): ServiceServicingMovement {
-    // If there's already platform data from GTFS, take that as authoritative.
-    if (movement.currentPosition != null) return movement;
+    // We take platform data in this order of authority:
+    //
+    // 1) Platforms given in the GTFS feed.
+    // 2) Platforms from the Southern Cross platform data.
+    // 3) Platform rules defined in `platformRulesMapping`.
+    //
+    // If a previous source has already provided a platform, then the subsequent
+    // sources will not override it.
 
-    let updatedMovement = movement;
-    if (movement.stopId === stop.SOUTHERN_CROSS) {
-      updatedMovement = this._applyPlatformsToMovementAtSouthernCross(
-        movement,
-        context,
-      );
-    }
-    if (updatedMovement.currentPosition != null) return updatedMovement;
+    return this._applyPlatformsToMovementViaRules(
+      // This will do nothing if it's not at Southern Cross.
+      this._applyPlatformsToMovementAtSouthernCross(movement, context),
 
-    // TODO: Refactor this.
-
-    const rule = platformRulesMapping[movement.stopId];
-    if (rule == null) return updatedMovement;
-
-    const currentPosition = rule(context);
-    if (currentPosition == null) return updatedMovement;
-
-    return updatedMovement.with({ currentPosition });
+      context,
+    );
   }
 
   private _applyPlatformsToMovementAtSouthernCross(
     movement: ServiceServicingMovement,
     context: PlatformGuesstimationContext,
   ): ServiceServicingMovement {
+    if (movement.stopId !== SOUTHERN_CROSS) return movement;
+    if (movement.currentPosition != null) return movement;
     if (movement.type !== "originating") return movement;
 
     const scheduledDepartureTime =
@@ -134,5 +130,20 @@ export class FallbackPlatformsSystem {
         confidence: "high",
       },
     });
+  }
+
+  private _applyPlatformsToMovementViaRules(
+    movement: ServiceServicingMovement,
+    context: PlatformGuesstimationContext,
+  ): ServiceServicingMovement {
+    if (movement.currentPosition != null) return movement;
+
+    const rule = platformRulesMapping[movement.stopId];
+    if (rule == null) return movement;
+
+    const currentPosition = rule(context);
+    if (currentPosition == null) return movement;
+
+    return movement.with({ currentPosition });
   }
 }
