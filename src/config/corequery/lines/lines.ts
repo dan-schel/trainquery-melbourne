@@ -12,7 +12,7 @@ export const ALAMEIN: LineConfig = {
   id: line.ALAMEIN,
   name: "Alamein",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED, tag.BURNLEY_LOOP],
   urlPath: "alamein",
   color: "blue",
   diagram: createCityLoopDiagram({
@@ -84,7 +84,7 @@ export const BELGRAVE: LineConfig = {
   id: line.BELGRAVE,
   name: "Belgrave",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED, tag.BURNLEY_LOOP],
   urlPath: "belgrave",
   color: "blue",
   diagram: createCityLoopDiagram({
@@ -177,7 +177,12 @@ export const CITY_CIRCLE: LineConfig = {
   id: line.CITY_CIRCLE,
   name: "City Circle",
   code: null,
-  tags: [tag.SUBURBAN, tag.DISRUPTIONS_ONLY, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN,
+    tag.DISRUPTIONS_ONLY,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.CLIFTON_HILL_CITY_CIRCLE_LOOP,
+  ],
   urlPath: "citycircle",
   color: "red",
   diagram: {
@@ -207,7 +212,7 @@ export const CRAIGIEBURN: LineConfig = {
   id: line.CRAIGIEBURN,
   name: "Craigieburn",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED, tag.NORTHERN_LOOP],
   urlPath: "craigieburn",
   color: "yellow",
   diagram: createCityLoopDiagram({
@@ -237,7 +242,12 @@ export const CRANBOURNE: LineConfig = {
   id: line.CRANBOURNE,
   name: "Cranbourne",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN_FULL_TIME,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.CAULFIELD_LOOP,
+    tag.CAULFIELD_LOCAL_LINES,
+  ],
   urlPath: "cranbourne",
   color: "cyan",
   diagram: createLinearDiagram({
@@ -277,7 +287,12 @@ export const FLEMINGTON_RACECOURSE: LineConfig = {
   id: line.FLEMINGTON_RACECOURSE,
   name: "Flemington Racecourse",
   code: null,
-  tags: [tag.SUBURBAN, tag.SPECIAL_EVENTS_ONLY, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN,
+    tag.SPECIAL_EVENTS_ONLY,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.NORTHERN_LOOP,
+  ],
   urlPath: "flemingtonracecourse",
   color: "gray",
   diagram: createLinearDiagram({
@@ -298,7 +313,12 @@ export const FRANKSTON: LineConfig = {
   id: line.FRANKSTON,
   name: "Frankston",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN_FULL_TIME,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.CAULFIELD_LOOP,
+    tag.CAULFIELD_THROUGH_LINES,
+  ],
   urlPath: "frankston",
   color: "green",
   diagram: createCityLoopDiagram({
@@ -377,7 +397,7 @@ export const GIPPSLAND: LineConfig = {
   id: line.GIPPSLAND,
   name: "Gippsland",
   code: null,
-  tags: [tag.REGIONAL, tag.REGIONAL_GTFS_SUBFEED],
+  tags: [tag.REGIONAL, tag.REGIONAL_GTFS_SUBFEED, tag.CAULFIELD_LOCAL_LINES],
   urlPath: "gippsland",
   color: "purple",
   diagram: createLinearDiagram({
@@ -415,7 +435,7 @@ export const GLEN_WAVERLEY: LineConfig = {
   id: line.GLEN_WAVERLEY,
   name: "Glen Waverley",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED, tag.BURNLEY_LOOP],
   urlPath: "glenwaverley",
   color: "blue",
   diagram: createCityLoopDiagram({
@@ -444,7 +464,11 @@ export const HURSTBRIDGE: LineConfig = {
   id: line.HURSTBRIDGE,
   name: "Hurstbridge",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN_FULL_TIME,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.CLIFTON_HILL_CITY_CIRCLE_LOOP,
+  ],
   urlPath: "hurstbridge",
   color: "red",
   diagram: createCityLoopDiagram({
@@ -481,7 +505,7 @@ export const LILYDALE: LineConfig = {
   id: line.LILYDALE,
   name: "Lilydale",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED, tag.BURNLEY_LOOP],
   urlPath: "lilydale",
   color: "blue",
   diagram: createCityLoopDiagram({
@@ -517,7 +541,11 @@ export const MERNDA: LineConfig = {
   id: line.MERNDA,
   name: "Mernda",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN_FULL_TIME,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.CLIFTON_HILL_CITY_CIRCLE_LOOP,
+  ],
   urlPath: "mernda",
   color: "red",
   diagram: createCityLoopDiagram({
@@ -555,7 +583,12 @@ export const PAKENHAM: LineConfig = {
   id: line.PAKENHAM,
   name: "Pakenham",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [
+    tag.SUBURBAN_FULL_TIME,
+    tag.SUBURBAN_GTFS_SUBFEED,
+    tag.CAULFIELD_LOOP,
+    tag.CAULFIELD_LOCAL_LINES,
+  ],
   urlPath: "pakenham",
   color: "cyan",
   diagram: createLinearDiagram({
@@ -738,7 +771,7 @@ export const UPFIELD: LineConfig = {
   id: line.UPFIELD,
   name: "Upfield",
   code: null,
-  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED],
+  tags: [tag.SUBURBAN_FULL_TIME, tag.SUBURBAN_GTFS_SUBFEED, tag.NORTHERN_LOOP],
   urlPath: "upfield",
   color: "yellow",
   diagram: createCityLoopDiagram({
