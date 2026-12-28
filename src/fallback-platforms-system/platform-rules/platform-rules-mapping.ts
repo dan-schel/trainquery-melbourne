@@ -7,6 +7,7 @@ import {
 import { simpleTwoPlatformsRule } from "./rules/simple-two-platforms.js";
 import { unknownPlatformsRule } from "./rules/unknown-platforms.js";
 import type { PlatformRule } from "./types.js";
+import { metroTunnelPlatformsRule } from "./rules/metro-tunnel-platforms.js";
 
 export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.AIRCRAFT]: simpleTwoPlatformsRule,
@@ -16,10 +17,10 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.ALPHINGTON]: simpleTwoPlatformsRule,
   [stop.ALTONA]: singlePlatformRule,
   [stop.ANSTEY]: simpleTwoPlatformsRule,
-  [stop.ANZAC]: unknownPlatformsRule,
+  [stop.ANZAC]: metroTunnelPlatformsRule,
   [stop.ARARAT]: singlePlatformRulePlatform2,
   [stop.ARDEER]: simpleTwoPlatformsRule,
-  [stop.ARDEN]: unknownPlatformsRule,
+  [stop.ARDEN]: metroTunnelPlatformsRule,
   [stop.ARMADALE]: unknownPlatformsRule,
   [stop.ASCOT_VALE]: simpleTwoPlatformsRule,
   [stop.ASHBURTON]: singlePlatformRule,
@@ -227,7 +228,7 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.ORMOND]: unknownPlatformsRule,
   [stop.PAKENHAM]: simpleTwoPlatformsRule,
   [stop.PARKDALE]: simpleTwoPlatformsRule,
-  [stop.PARKVILLE]: unknownPlatformsRule,
+  [stop.PARKVILLE]: metroTunnelPlatformsRule,
   [stop.PARLIAMENT]: cityLoopPlatformsRule,
   [stop.PASCOE_VALE]: simpleTwoPlatformsRule,
   [stop.PATTERSON]: unknownPlatformsRule,
@@ -272,7 +273,7 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.SPRINGHURST]: simpleTwoPlatformsRule,
   [stop.SPRINGVALE]: simpleTwoPlatformsRule,
   [stop.ST_ALBANS]: simpleTwoPlatformsRule,
-  [stop.STATE_LIBRARY]: unknownPlatformsRule,
+  [stop.STATE_LIBRARY]: metroTunnelPlatformsRule,
   [stop.STONY_POINT]: singlePlatformRule,
   [stop.STRATFORD]: singlePlatformRule,
   [stop.STRATHMORE]: simpleTwoPlatformsRule,
@@ -290,7 +291,7 @@ export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.TOORAK]: unknownPlatformsRule,
   [stop.TOORONGA]: simpleTwoPlatformsRule,
   [stop.TOTTENHAM]: simpleTwoPlatformsRule,
-  [stop.TOWN_HALL]: unknownPlatformsRule,
+  [stop.TOWN_HALL]: metroTunnelPlatformsRule,
   [stop.TRAFALGAR]: unknownPlatformsRule,
   [stop.TRARALGON]: unknownPlatformsRule,
   [stop.TYABB]: singlePlatformRule,
