@@ -39,9 +39,10 @@ export function assertEveryRouteCovered({
       r.stops.some((s) => s.stopId === stopId),
     );
 
+    const exemptionsForStop = exemptions[stopId] ?? [];
+
     for (const route of routesThroughStop) {
-      const isExempted = exemptions[route.lineId]?.includes(stopId) ?? false;
-      if (isExempted) continue;
+      if (exemptionsForStop.includes(route.lineId)) continue;
 
       const innerMapping = lineMapping[route.lineId];
       assert(

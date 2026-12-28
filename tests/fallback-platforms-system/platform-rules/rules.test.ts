@@ -118,9 +118,7 @@ describe.each([
     mapping: northMelbournePlatformsMapping,
     rule: northMelbournePlatformsRule,
     exemptions: {
-      [line.BALLARAT]: [stop.NORTH_MELBOURNE],
-      [line.BENDIGO]: [stop.NORTH_MELBOURNE],
-      [line.GEELONG]: [stop.NORTH_MELBOURNE],
+      [stop.NORTH_MELBOURNE]: [line.BALLARAT, line.BENDIGO, line.GEELONG],
     },
   },
   {
