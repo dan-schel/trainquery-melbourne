@@ -6,7 +6,7 @@ import {
 import {
   metroTunnelPlatformsMapping,
   metroTunnelPlatformsRule,
-} from "../../../../src/fallback-platforms-system/platform-rules/rules/metro-tunnel-platforms.js";
+} from "../../../../src/fallback-platforms-system/platform-rules/rules.js";
 
 describe("cityLoopPlatformsRule", () => {
   it("covers every route", () => {

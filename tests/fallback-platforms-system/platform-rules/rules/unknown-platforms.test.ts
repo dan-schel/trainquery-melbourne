@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getStopsUsingRule } from "./utils.js";
 import { stops } from "../../../../src/config/corequery/stops/index.js";
-import { unknownPlatformsRule } from "../../../../src/fallback-platforms-system/platform-rules/rules/unknown-platforms.js";
+import { unknownPlatformsRule } from "../../../../src/fallback-platforms-system/platform-rules/rules.js";
 
 const stopsUsingRule = getStopsUsingRule(unknownPlatformsRule);
 

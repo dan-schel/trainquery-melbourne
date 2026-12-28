@@ -6,7 +6,7 @@ import * as position from "../../../../src/config/corequery/stops/stop-position-
 import {
   singlePlatformRule,
   singlePlatformRulePlatform2,
-} from "../../../../src/fallback-platforms-system/platform-rules/rules/single-platform.js";
+} from "../../../../src/fallback-platforms-system/platform-rules/rules.js";
 
 describe("singlePlatformRule", () => {
   const stopsUsingRule = getStopsUsingRule(singlePlatformRule);

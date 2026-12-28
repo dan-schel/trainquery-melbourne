@@ -6,7 +6,7 @@ import {
 import {
   simpleTwoPlatformsMapping,
   simpleTwoPlatformsRule,
-} from "../../../../src/fallback-platforms-system/platform-rules/rules/simple-two-platforms.js";
+} from "../../../../src/fallback-platforms-system/platform-rules/rules.js";
 
 describe("simpleTwoPlatformsRule", () => {
   it("covers every route", () => {

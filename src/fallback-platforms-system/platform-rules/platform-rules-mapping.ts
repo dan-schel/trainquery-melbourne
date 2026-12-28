@@ -1,13 +1,13 @@
 import * as stop from "../../config/corequery/stops/stop-ids.js";
-import { cityLoopPlatformsRule } from "./rules/city-loop-platforms.js";
 import {
+  cityLoopPlatformsRule,
+  metroTunnelPlatformsRule,
+  simpleTwoPlatformsRule,
   singlePlatformRule,
   singlePlatformRulePlatform2,
-} from "./rules/single-platform.js";
-import { simpleTwoPlatformsRule } from "./rules/simple-two-platforms.js";
-import { unknownPlatformsRule } from "./rules/unknown-platforms.js";
+  unknownPlatformsRule,
+} from "./rules.js";
 import type { PlatformRule } from "./types.js";
-import { metroTunnelPlatformsRule } from "./rules/metro-tunnel-platforms.js";
 
 export const platformRulesMapping: Record<number, PlatformRule> = {
   [stop.AIRCRAFT]: simpleTwoPlatformsRule,

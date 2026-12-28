@@ -6,7 +6,7 @@ import {
 import {
   cityLoopPlatformsMapping,
   cityLoopPlatformsRule,
-} from "../../../../src/fallback-platforms-system/platform-rules/rules/city-loop-platforms.js";
+} from "../../../../src/fallback-platforms-system/platform-rules/rules.js";
 
 describe("cityLoopPlatformsRule", () => {
   it("covers every route", () => {
