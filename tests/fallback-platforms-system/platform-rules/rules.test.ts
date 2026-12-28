@@ -79,57 +79,33 @@ describe("singlePlatformRulePlatform2", () => {
   });
 });
 
-describe("simpleTwoPlatformsRule", () => {
+describe.each([
+  {
+    name: "simpleTwoPlatformsRule",
+    mapping: simpleTwoPlatformsMapping,
+    rule: simpleTwoPlatformsRule,
+  },
+  {
+    name: "cityLoopPlatformsRule",
+    mapping: cityLoopPlatformsMapping,
+    rule: cityLoopPlatformsRule,
+  },
+  {
+    name: "metroTunnelPlatformsRule",
+    mapping: metroTunnelPlatformsMapping,
+    rule: metroTunnelPlatformsRule,
+  },
+  {
+    name: "caulfieldToHawksburnPlatformsRule",
+    mapping: caulfieldToHawksburnPlatformsMapping,
+    rule: caulfieldToHawksburnPlatformsRule,
+  },
+])("$name", ({ mapping, rule }) => {
   it("covers every route", () => {
-    assertEveryRouteCovered(simpleTwoPlatformsMapping, simpleTwoPlatformsRule);
+    assertEveryRouteCovered(mapping, rule);
   });
 
   it("covers every platform", () => {
-    assertEveryPlatformCovered(
-      simpleTwoPlatformsMapping,
-      simpleTwoPlatformsRule,
-    );
-  });
-});
-
-describe("cityLoopPlatformsRule", () => {
-  it("covers every route", () => {
-    assertEveryRouteCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
-  });
-
-  it("covers every platform", () => {
-    assertEveryPlatformCovered(cityLoopPlatformsMapping, cityLoopPlatformsRule);
-  });
-});
-
-describe("metroTunnelPlatformsRule", () => {
-  it("covers every route", () => {
-    assertEveryRouteCovered(
-      metroTunnelPlatformsMapping,
-      metroTunnelPlatformsRule,
-    );
-  });
-
-  it("covers every platform", () => {
-    assertEveryPlatformCovered(
-      metroTunnelPlatformsMapping,
-      metroTunnelPlatformsRule,
-    );
-  });
-});
-
-describe("caulfieldToHawksburnPlatformsRule", () => {
-  it("covers every route", () => {
-    assertEveryRouteCovered(
-      caulfieldToHawksburnPlatformsMapping,
-      caulfieldToHawksburnPlatformsRule,
-    );
-  });
-
-  it("covers every platform", () => {
-    assertEveryPlatformCovered(
-      caulfieldToHawksburnPlatformsMapping,
-      caulfieldToHawksburnPlatformsRule,
-    );
+    assertEveryPlatformCovered(mapping, rule);
   });
 });
