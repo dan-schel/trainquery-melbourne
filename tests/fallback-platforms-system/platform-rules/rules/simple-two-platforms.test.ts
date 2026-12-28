@@ -21,7 +21,7 @@ describe("simpleTwoPlatformsRule", () => {
       const positionIds = stop.positions.map((x) => x.stopPositionId);
       assert(
         arraysMatch(positionIds, platforms),
-        `${stop.name} does not have platforms 1 and 2`,
+        `${stop.name} does not the expected platforms list: 1 and 2`,
       );
     });
   });

@@ -52,7 +52,7 @@ describe("cityLoopPlatformsRule", () => {
       const positionIds = stop.positions.map((x) => x.stopPositionId);
       assert(
         arraysMatch(positionIds, platforms),
-        `${stop.name} does not have platforms 1, 2, 3, and 4`,
+        `${stop.name} does not the expected platforms list: 1, 2, 3, and 4`,
       );
     });
   });
