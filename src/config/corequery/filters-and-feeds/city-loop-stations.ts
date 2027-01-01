@@ -64,11 +64,7 @@ export function createCityLoopStationsFiltersAndFeeds(
     lines: "off",
     positions: "all",
     positionsForceSingleList: true,
-
-    // TODO: In future, we'll configure `corequery-gtfs` (or more likely, an
-    // adapter in-between?) to substitute platforms in for every service here
-    // via deterministic (hardcoded) rules, so this could be set to false.
-    showPositionsUnreliableWarning: true,
+    showPositionsUnreliableWarning: false,
 
     customGroups: [
       createLineFilter({
