@@ -1094,7 +1094,7 @@ export const ECHUCA: StopConfig = {
   name: "Echuca",
   tags: applyStopTagSuccession([stopTag.REGIONAL_GTFS_SUBFEED]),
   urlPath: "echuca",
-  location: { latitude: -36.13098223, longitude: 144.75345866 },
+  location: { latitude: -36.13106039, longitude: 144.75330088 },
   positions: [{ stopPositionId: position.PLATFORM_1, name: "1" }],
 };
 
