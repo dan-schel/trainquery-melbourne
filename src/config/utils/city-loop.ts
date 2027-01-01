@@ -8,7 +8,8 @@ import {
 } from "./formalize-stops.js";
 import { withReversedRoutes } from "./with-reversed-routes.js";
 import * as stop from "../corequery/stops/stop-ids.js";
-import * as tag from "../corequery/lines/service-tags.js";
+import * as serviceTag from "../corequery/lines/service-tags.js";
+import { applyServiceTagSuccession } from "../corequery/lines/service-tag-succession.js";
 
 export function createCityLoopRoutes(
   color: Color,
@@ -26,11 +27,11 @@ export function createCityLoopRoutes(
         ...formalizeRouteStops(getCityStops(portalStop, "via-city-loop")),
         ...formalStops,
       ],
-      serviceTags: [
-        tag.OUTBOUND,
-        tag.VIA_CITY_LOOP,
+      serviceTags: applyServiceTagSuccession([
+        serviceTag.OUTBOUND,
+        serviceTag.VIA_CITY_LOOP,
         getLoopDirectionTag(portalStop, "via-city-loop"),
-      ],
+      ]),
     },
     {
       color,
@@ -38,7 +39,10 @@ export function createCityLoopRoutes(
         ...formalizeRouteStops(getCityStops(portalStop, "direct")),
         ...formalStops,
       ],
-      serviceTags: [tag.OUTBOUND, getLoopDirectionTag(portalStop, "direct")],
+      serviceTags: applyServiceTagSuccession([
+        serviceTag.OUTBOUND,
+        getLoopDirectionTag(portalStop, "direct"),
+      ]),
     },
   ]);
 }
@@ -92,12 +96,12 @@ function getLoopDirectionTag(
 ): number {
   if (portalStopId === stop.RICHMOND || portalStopId === stop.JOLIMONT) {
     return route === "via-city-loop"
-      ? tag.CITY_LOOP_CLOCKWISE
-      : tag.CITY_LOOP_ANTICLOCKWISE;
+      ? serviceTag.CITY_LOOP_CLOCKWISE
+      : serviceTag.CITY_LOOP_ANTICLOCKWISE;
   } else if (portalStopId === stop.NORTH_MELBOURNE) {
     return route === "via-city-loop"
-      ? tag.CITY_LOOP_ANTICLOCKWISE
-      : tag.CITY_LOOP_CLOCKWISE;
+      ? serviceTag.CITY_LOOP_ANTICLOCKWISE
+      : serviceTag.CITY_LOOP_CLOCKWISE;
   } else {
     throw new Error("Invalid portal stop for city loop route.");
   }

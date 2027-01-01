@@ -11,7 +11,6 @@ import {
 import { stops } from "../../src/config/corequery/stops/index.js";
 import { getSubfeedsWithStop } from "../../src/gtfs/utils/get-subfeeds-with.js";
 import type { Subfeed } from "../../src/gtfs/subfeed.js";
-import { serviceTagSuccession } from "../../src/config/corequery/lines/service-tag-succession.js";
 import type { GtfsConfig } from "corequery-gtfs";
 
 const outputDir = path.resolve(env.COREQUERY_GTFS_DIR, "tests/integration");
@@ -133,13 +132,9 @@ async function main() {
 }
 
 function jsonifyConfig(config: GtfsConfig) {
-  // `applyServiceTagSuccession` is a function, so cannot be converted to JSON.
-  // To handle this, `corequery-gtfs` integration tests accept a
-  // `tagSuccessionMapping` object instead of the function itself, and it has a
-  // cloned copy of CoreQuery's `Tags#build` method.
   const jsonReadyConfig = {
     ...config,
-    tagSuccessionMapping: serviceTagSuccession,
+    tagSuccessionMapping: {},
 
     // JSON.stringify ignores undefined values. (It also ignores functions, so
     // this isn't necessary, but hey, it's more explicit what we're going for

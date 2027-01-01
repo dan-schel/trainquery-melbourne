@@ -1,6 +1,13 @@
-import type { TagSuccessionConfig } from "corequery";
-import * as tag from "./stop-tags.js";
+import {
+  applyTagSuccession,
+  type TagSuccessionConfig,
+} from "../../utils/apply-tag-succession.js";
+import * as stopTag from "./stop-tags.js";
 
-export const stopTagSuccession: TagSuccessionConfig = {
-  [tag.CITY_LOOP_UNDERGROUND]: [tag.CITY_LOOP],
+const stopTagSuccession: TagSuccessionConfig = {
+  [stopTag.CITY_LOOP_UNDERGROUND]: [stopTag.CITY_LOOP],
 };
+
+export function applyStopTagSuccession(tags: readonly number[]) {
+  return applyTagSuccession(tags, stopTagSuccession);
+}

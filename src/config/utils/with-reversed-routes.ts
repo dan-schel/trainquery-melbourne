@@ -1,20 +1,20 @@
 import type { RouteConfig } from "corequery-gtfs";
-import * as tag from "../corequery/lines/service-tags.js";
+import * as serviceTag from "../corequery/lines/service-tags.js";
 import { getTagName } from "../../utils/get-tag-name.js";
 
 const reversedTags: Record<number, number> = {
-  [tag.CITYBOUND]: tag.OUTBOUND,
-  [tag.OUTBOUND]: tag.CITYBOUND,
-  [tag.CITY_LOOP_CLOCKWISE]: tag.CITY_LOOP_ANTICLOCKWISE,
-  [tag.CITY_LOOP_ANTICLOCKWISE]: tag.CITY_LOOP_CLOCKWISE,
-  [tag.EASTBOUND]: tag.WESTBOUND,
-  [tag.WESTBOUND]: tag.EASTBOUND,
+  [serviceTag.CITYBOUND]: serviceTag.OUTBOUND,
+  [serviceTag.OUTBOUND]: serviceTag.CITYBOUND,
+  [serviceTag.CITY_LOOP_CLOCKWISE]: serviceTag.CITY_LOOP_ANTICLOCKWISE,
+  [serviceTag.CITY_LOOP_ANTICLOCKWISE]: serviceTag.CITY_LOOP_CLOCKWISE,
+  [serviceTag.EASTBOUND]: serviceTag.WESTBOUND,
+  [serviceTag.WESTBOUND]: serviceTag.EASTBOUND,
 
   // Tags which intentionally don't change when reversed. Specified here to
   // differentiate from tags which are missing from this mapping by mistake.
   // For missing tags, `withReversed` will throw an error.
-  [tag.DIRECT]: tag.DIRECT,
-  [tag.VIA_CITY_LOOP]: tag.VIA_CITY_LOOP,
+  [serviceTag.DIRECT]: serviceTag.DIRECT,
+  [serviceTag.VIA_CITY_LOOP]: serviceTag.VIA_CITY_LOOP,
 };
 
 export function withReversedRoutes(

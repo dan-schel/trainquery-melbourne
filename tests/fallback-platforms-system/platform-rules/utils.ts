@@ -9,7 +9,6 @@ import {
 } from "../../../src/fallback-platforms-system/platform-rules/build-line-tag-service-tag-rule.js";
 import type { PlatformRule } from "../../../src/fallback-platforms-system/platform-rules/types.js";
 import { Tags } from "corequery";
-import { serviceTagSuccession } from "../../../src/config/corequery/lines/service-tag-succession.js";
 import { stops } from "../../../src/config/corequery/stops/index.js";
 
 const allRoutes = Object.entries(lineRoutesMapping).flatMap(
@@ -18,7 +17,7 @@ const allRoutes = Object.entries(lineRoutesMapping).flatMap(
     return routes.map((r) => ({
       lineId,
       ...r,
-      serviceTags: Tags.build(r.serviceTags, serviceTagSuccession),
+      serviceTags: Tags.build(r.serviceTags, {}),
     }));
   },
 );

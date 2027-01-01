@@ -1,9 +1,16 @@
-import type { TagSuccessionConfig } from "corequery";
-import * as tag from "./line-tags.js";
+import {
+  applyTagSuccession,
+  type TagSuccessionConfig,
+} from "../../utils/apply-tag-succession.js";
+import * as lineTag from "./line-tags.js";
 
-export const lineTagSuccession: TagSuccessionConfig = {
-  [tag.SUBURBAN_FULL_TIME]: [tag.SUBURBAN, tag.FULL_TIME],
-  [tag.REGIONAL]: [tag.FULL_TIME],
-  [tag.DISRUPTIONS_ONLY]: [tag.PART_TIME],
-  [tag.SPECIAL_EVENTS_ONLY]: [tag.PART_TIME],
+const lineTagSuccession: TagSuccessionConfig = {
+  [lineTag.SUBURBAN_FULL_TIME]: [lineTag.SUBURBAN, lineTag.FULL_TIME],
+  [lineTag.REGIONAL]: [lineTag.FULL_TIME],
+  [lineTag.DISRUPTIONS_ONLY]: [lineTag.PART_TIME],
+  [lineTag.SPECIAL_EVENTS_ONLY]: [lineTag.PART_TIME],
 };
+
+export function applyLineTagSuccession(tags: readonly number[]) {
+  return applyTagSuccession(tags, lineTagSuccession);
+}

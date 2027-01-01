@@ -30,7 +30,7 @@ export async function printStopData(stop: StopsCsvTreeNode) {
   const stopsOutput = `export const ${constName}: StopConfig = {
   id: stop.${constName},
   name: ${JSON.stringify(name)},
-  tags: [],
+  tags: applyStopTagSuccession([]),
   urlPath: ${JSON.stringify(urlPath)},
   location: { latitude: ${stop.stop_lat}, longitude: ${stop.stop_lon} },
   positions: [

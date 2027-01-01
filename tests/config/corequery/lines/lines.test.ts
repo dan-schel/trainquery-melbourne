@@ -1,9 +1,7 @@
 import { describe, it, assert } from "vitest";
 import { lines } from "../../../../src/config/corequery/lines/index.js";
 import { getSubfeedsWithLine } from "../../../../src/gtfs/utils/get-subfeeds-with.js";
-import { Tags } from "corequery";
-import { lineTagSuccession } from "../../../../src/config/corequery/lines/line-tag-succession.js";
-import * as tag from "../../../../src/config/corequery/lines/line-tags.js";
+import * as lineTag from "../../../../src/config/corequery/lines/line-tags.js";
 
 describe("lines", () => {
   it("all lines are tagged for exactly one subfeed", () => {
@@ -32,9 +30,8 @@ describe("lines", () => {
 
   it("all lines are tagged as either full time or part time", () => {
     for (const line of lines) {
-      const tags = Tags.build(line.tags, lineTagSuccession);
-      const hasFullTimeTag = tags.has(tag.FULL_TIME);
-      const hasPartTimeTag = tags.has(tag.PART_TIME);
+      const hasFullTimeTag = line.tags.includes(lineTag.FULL_TIME);
+      const hasPartTimeTag = line.tags.includes(lineTag.PART_TIME);
 
       assert(
         hasFullTimeTag || hasPartTimeTag,
