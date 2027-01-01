@@ -1,13 +1,14 @@
 import type { LineRoutesMappingConfig } from "corequery-gtfs";
 import * as line from "../corequery/lines/line-ids.js";
 import * as stop from "../corequery/stops/stop-ids.js";
-import * as tag from "../corequery/lines/service-tags.js";
+import * as serviceTag from "../corequery/lines/service-tags.js";
 import {
   withReversedRoute,
   withReversedRoutes,
 } from "../utils/with-reversed-routes.js";
 import { formalizeRouteStops } from "../utils/formalize-stops.js";
 import { createCityLoopRoutes } from "../utils/city-loop.js";
+import { applyServiceTagSuccession } from "../corequery/lines/service-tag-succession.js";
 
 export const lineRoutesMapping: LineRoutesMappingConfig = {
   [line.ALAMEIN]: createCityLoopRoutes("blue", [
@@ -51,7 +52,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.BEAUFORT,
         stop.ARARAT,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
     {
       color: "purple",
@@ -73,7 +74,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.TALBOT,
         stop.MARYBOROUGH,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
   ]),
 
@@ -142,7 +143,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.ROCHESTER,
         stop.ECHUCA,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
     {
       color: "purple",
@@ -169,7 +170,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.KERANG,
         stop.SWAN_HILL,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
   ]),
 
@@ -183,7 +184,10 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.PARLIAMENT,
       stop.FLINDERS_STREET,
     ]),
-    serviceTags: [tag.CITY_LOOP_CLOCKWISE, tag.VIA_CITY_LOOP],
+    serviceTags: applyServiceTagSuccession([
+      serviceTag.CITY_LOOP_CLOCKWISE,
+      serviceTag.VIA_CITY_LOOP,
+    ]),
   }),
 
   [line.CRAIGIEBURN]: createCityLoopRoutes("yellow", [
@@ -232,7 +236,10 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.MERINDA_PARK,
         stop.CRANBOURNE,
       ]),
-      serviceTags: [tag.OUTBOUND, tag.EASTBOUND],
+      serviceTags: applyServiceTagSuccession([
+        serviceTag.OUTBOUND,
+        serviceTag.EASTBOUND,
+      ]),
     }),
     ...createCityLoopRoutes("cyan", [
       stop.RICHMOND,
@@ -332,7 +339,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.SHERWOOD_PARK,
         stop.WARRNAMBOOL,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
     {
       color: "purple",
@@ -355,7 +362,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.SHERWOOD_PARK,
         stop.WARRNAMBOOL,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
   ]),
 
@@ -408,7 +415,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.STRATFORD,
       stop.BAIRNSDALE,
     ]),
-    serviceTags: [tag.OUTBOUND],
+    serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
   }),
 
   [line.GLEN_WAVERLEY]: createCityLoopRoutes("blue", [
@@ -539,7 +546,10 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.PAKENHAM,
         stop.EAST_PAKENHAM,
       ]),
-      serviceTags: [tag.OUTBOUND, tag.EASTBOUND],
+      serviceTags: applyServiceTagSuccession([
+        serviceTag.OUTBOUND,
+        serviceTag.EASTBOUND,
+      ]),
     }),
     ...createCityLoopRoutes("cyan", [
       stop.RICHMOND,
@@ -590,7 +600,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.HAMPTON,
       stop.SANDRINGHAM,
     ]),
-    serviceTags: [tag.OUTBOUND],
+    serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
   }),
 
   [line.SEYMOUR]: withReversedRoutes([
@@ -632,7 +642,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.WODONGA,
         stop.ALBURY,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
     {
       color: "purple",
@@ -655,7 +665,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
         stop.MOOROOPNA,
         stop.SHEPPARTON,
       ]),
-      serviceTags: [tag.OUTBOUND],
+      serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
     },
   ]),
 
@@ -673,7 +683,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.CRIB_POINT,
       stop.STONY_POINT,
     ]),
-    serviceTags: [tag.OUTBOUND],
+    serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
   }),
 
   [line.SUNBURY]: withReversedRoute({
@@ -696,7 +706,10 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.DIGGERS_REST,
       stop.SUNBURY,
     ]),
-    serviceTags: [tag.OUTBOUND, tag.WESTBOUND],
+    serviceTags: applyServiceTagSuccession([
+      serviceTag.OUTBOUND,
+      serviceTag.WESTBOUND,
+    ]),
 
     // No city loop route for the Sunbury line, as I'm pretty sure it's now
     // impossible for Sunbury line trains to avoid entering the Munnel.
@@ -749,7 +762,7 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.HOPPERS_CROSSING,
       stop.WERRIBEE,
     ]),
-    serviceTags: [tag.OUTBOUND],
+    serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
   }),
 
   [line.WILLIAMSTOWN]: withReversedRoute({
@@ -768,6 +781,6 @@ export const lineRoutesMapping: LineRoutesMappingConfig = {
       stop.WILLIAMSTOWN_BEACH,
       stop.WILLIAMSTOWN,
     ]),
-    serviceTags: [tag.OUTBOUND],
+    serviceTags: applyServiceTagSuccession([serviceTag.OUTBOUND]),
   }),
 };

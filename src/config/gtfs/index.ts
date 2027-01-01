@@ -9,8 +9,6 @@ import {
   convertToCorequeryGtfsStopIdsConfig,
   splitMultifeedIdConfig,
 } from "../../gtfs/ids.js";
-import { Tags } from "corequery";
-import { serviceTagSuccession } from "../corequery/lines/service-tag-succession.js";
 import type { DebugContextualizationHelpersConfig } from "corequery-gtfs";
 import { getStopName } from "../../utils/get-stop-name.js";
 import { stops } from "../corequery/stops/index.js";
@@ -19,8 +17,7 @@ import { getPositionName } from "../../utils/get-position-name.js";
 const splitLineGtfsIds = splitMultifeedIdConfig(lineGtfsIds);
 const splitStopGtfsIds = splitMultifeedIdConfig(stopGtfsIds);
 
-const applyServiceTagSuccession = (explicitTags: readonly number[]) =>
-  Tags.build(explicitTags, serviceTagSuccession).all();
+const applyServiceTagSuccession = (tags: readonly number[]) => tags;
 
 const debugContextualizationHelpers: DebugContextualizationHelpersConfig = {
   getStopName: (stopId: number) => getStopName(stopId, stops),

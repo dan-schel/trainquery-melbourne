@@ -1,4 +1,11 @@
-import type { TagSuccessionConfig } from "corequery";
-// import * as tag from "./service-tags.js";
+import {
+  applyTagSuccession,
+  type TagSuccessionConfig,
+} from "../../utils/apply-tag-succession.js";
+// import * as serviceTag from "./service-tags.js";
 
-export const serviceTagSuccession: TagSuccessionConfig = {};
+const serviceTagSuccession: TagSuccessionConfig = {};
+
+export function applyServiceTagSuccession(tags: readonly number[]) {
+  return applyTagSuccession(tags, serviceTagSuccession);
+}
