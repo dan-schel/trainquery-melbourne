@@ -71,8 +71,8 @@ export const [
 export const [footscrayPlatformsMapping, footscrayPlatformsRule] =
   buildLineTagServiceTagRule({
     [lineTag.METRO_TUNNEL]: {
-      [serviceTag.WESTBOUND]: position.PLATFORM_1,
-      [serviceTag.EASTBOUND]: position.PLATFORM_2,
+      [serviceTag.EASTBOUND]: position.PLATFORM_1,
+      [serviceTag.WESTBOUND]: position.PLATFORM_2,
     },
     [lineTag.REGIONAL]: {
       [serviceTag.CITYBOUND]: position.PLATFORM_3,
