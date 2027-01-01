@@ -17,7 +17,7 @@ const allRoutes = Object.entries(lineRoutesMapping).flatMap(
     return routes.map((r) => ({
       lineId,
       ...r,
-      serviceTags: Tags.build(r.serviceTags, {}),
+      serviceTags: Tags.build(r.serviceTags),
     }));
   },
 );

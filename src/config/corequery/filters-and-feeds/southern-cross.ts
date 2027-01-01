@@ -52,6 +52,12 @@ export function createSouthernCrossFiltersAndFeeds(
         forceSingleList: true,
       }),
 
+      // TODO: Direction filters would be nice for Southern Cross. They'll
+      // probably need to be like the City Loop ones, i.e.:
+      // - Towards North Melbourne (and Footscray?)
+      // - Towards Flagstaff
+      // - Towards Flinders Street
+
       {
         key: serviceTypeFilterKey,
         name: "By service type",
