@@ -29,6 +29,13 @@ export function createFlindersStreetFiltersAndFeeds(
         lineResolution: "regular",
         forceSingleList: true,
       }),
+
+      // TODO: Direction filters would be nice for Flinders Street. They'll
+      // probably need to be like the City Loop ones, i.e.:
+      // - Towards Southern Cross
+      // - Towards Parliament
+      // - Towards Richmond
+      // - Towards Jolimont
     ].filter(nonNull),
   };
 
