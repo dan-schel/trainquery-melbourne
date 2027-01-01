@@ -11,7 +11,6 @@ import {
 import { stops } from "../../src/config/corequery/stops/index.js";
 import { getSubfeedsWithStop } from "../../src/gtfs/utils/get-subfeeds-with.js";
 import type { Subfeed } from "../../src/gtfs/subfeed.js";
-import type { GtfsConfig } from "corequery-gtfs";
 
 const outputDir = path.resolve(env.COREQUERY_GTFS_DIR, "tests/integration");
 
@@ -104,9 +103,9 @@ async function main() {
   console.log("Writing config files...");
 
   const suburbanConfigPath = path.join(suburbanOutputDir, "config.json");
-  const suburbanConfigJson = jsonifyConfig(suburbanGtfsConfig);
+  const suburbanConfigJson = JSON.stringify(suburbanGtfsConfig, null, 2);
   const regionalConfigPath = path.join(regionalOutputDir, "config.json");
-  const regionalConfigJson = jsonifyConfig(regionalGtfsConfig);
+  const regionalConfigJson = JSON.stringify(regionalGtfsConfig, null, 2);
   await fsp.writeFile(suburbanConfigPath, suburbanConfigJson);
   await fsp.writeFile(regionalConfigPath, regionalConfigJson);
 
@@ -129,20 +128,6 @@ async function main() {
   await fsp.writeFile(regionalTestPath, regionalTestCode);
 
   console.log("✅ Done!");
-}
-
-function jsonifyConfig(config: GtfsConfig) {
-  const jsonReadyConfig = {
-    ...config,
-    tagSuccessionMapping: {},
-
-    // JSON.stringify ignores undefined values. (It also ignores functions, so
-    // this isn't necessary, but hey, it's more explicit what we're going for
-    // here, doing it this way!)
-    applyServiceTagSuccession: undefined,
-  };
-
-  return JSON.stringify(jsonReadyConfig, null, 2);
 }
 
 function createStopNameMappingJson(feed: Subfeed) {

@@ -17,8 +17,6 @@ import { getPositionName } from "../../utils/get-position-name.js";
 const splitLineGtfsIds = splitMultifeedIdConfig(lineGtfsIds);
 const splitStopGtfsIds = splitMultifeedIdConfig(stopGtfsIds);
 
-const applyServiceTagSuccession = (tags: readonly number[]) => tags;
-
 const debugContextualizationHelpers: DebugContextualizationHelpersConfig = {
   getStopName: (stopId: number) => getStopName(stopId, stops),
   getPositionName: (stopId: number, positionId: number) =>
@@ -31,7 +29,6 @@ export const suburbanGtfsConfig: GtfsConfig = {
   lineRoutesMapping: lineRoutesMapping,
   bonusLinesMapping: bonusLinesMapping,
   timezoneConfig: timezoneConfig,
-  applyServiceTagSuccession,
   debugContextualizationHelpers,
 };
 
@@ -41,6 +38,5 @@ export const regionalGtfsConfig: GtfsConfig = {
   lineRoutesMapping: lineRoutesMapping,
   bonusLinesMapping: bonusLinesMapping,
   timezoneConfig: timezoneConfig,
-  applyServiceTagSuccession,
   debugContextualizationHelpers,
 };

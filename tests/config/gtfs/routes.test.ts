@@ -194,10 +194,7 @@ describe("lineRoutesMapping", () => {
       const routeConfigs = lineRoutesMapping[line.id] ?? [];
       const exemptions = diagramStopsExemptedFromBeingInRoutes[line.id] ?? [];
 
-      // Service tags don't matter for what we're doing here!
-      const noTagSuccession = (x: readonly number[]) => x;
-
-      const routes = routeConfigs.map((r) => Route.build(r, noTagSuccession));
+      const routes = routeConfigs.map((r) => Route.build(r));
 
       for (const diagram of line.diagram.entries) {
         const stopLists = toLinearStopLists(diagram.shape);
