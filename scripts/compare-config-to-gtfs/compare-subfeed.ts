@@ -3,9 +3,11 @@ import type { ComparisonOptions } from "./comparison-options.js";
 import { IssueCollector } from "./issue-collector.js";
 import { compareLines } from "./line/index.js";
 import { compareStops } from "./stop/index.js";
-import type { LineRoutesMappingConfig } from "corequery-gtfs";
+import { GtfsSystem, type GtfsConfig } from "corequery-gtfs";
 import { getStopName } from "../../src/utils/get-stop-name.js";
 import type { FullGtfsFeedCsv } from "../../src/gtfs/retrieval/schedule/csv-schemas.js";
+import { comparePlatformRules } from "./stop/compare-platform-rules.js";
+import { checkGtfsParsingErrors } from "./check-gtfs-parsing-errors.js";
 import type {
   TrainqueryLineGtfsIdsConfig,
   TrainqueryStopGtfsIdsConfig,
@@ -16,7 +18,7 @@ export function compareSubfeed({
   lines,
   stopGtfsIdsConfig,
   lineGtfsIdsConfig,
-  routes,
+  gtfsConfig,
   gtfsFeed,
   issues,
   options,
@@ -25,7 +27,7 @@ export function compareSubfeed({
   lines: readonly LineConfig[];
   stopGtfsIdsConfig: TrainqueryStopGtfsIdsConfig;
   lineGtfsIdsConfig: TrainqueryLineGtfsIdsConfig;
-  routes: LineRoutesMappingConfig;
+  gtfsConfig: GtfsConfig;
   gtfsFeed: FullGtfsFeedCsv;
   issues: IssueCollector;
   options: ComparisonOptions;
@@ -49,7 +51,7 @@ export function compareSubfeed({
   compareLines({
     lines,
     lineGtfsIdsConfig,
-    routes,
+    routes: gtfsConfig.lineRoutesMapping,
     gtfsRoutes: gtfsFeed.routes,
     gtfsTrips: gtfsFeed.trips,
     gtfsStopTimes: gtfsFeed.stopTimes,
@@ -71,4 +73,10 @@ export function compareSubfeed({
     isTripNotAssignedToALineIgnored: (trip) =>
       options.ignoreTripNotAssignedToALine?.(trip) ?? false,
   });
+
+  const gtfsSystem = GtfsSystem.build(gtfsConfig);
+  gtfsSystem.onNewScheduleData(gtfsFeed, { tripUpdates: [] });
+
+  checkGtfsParsingErrors({ gtfsSystem, issues });
+  comparePlatformRules({ gtfsSystem, stops, issues });
 }
