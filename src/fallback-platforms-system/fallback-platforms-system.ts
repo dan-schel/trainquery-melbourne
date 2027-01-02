@@ -2,7 +2,7 @@ import type {
   Departure,
   LightweightDeparture,
   Service,
-  ServiceMovement,
+  ServicePosition,
   ServiceServicingMovement,
   ServiceSource,
 } from "corequery";
@@ -13,6 +13,7 @@ import { itsOk } from "@dan-schel/js-utils";
 import { platformRulesMapping } from "./platform-rules/platform-rules-mapping.js";
 import type { PlatformGuesstimationContext } from "./platform-rules/types.js";
 import { SOUTHERN_CROSS } from "../config/corequery/stops/stop-ids.js";
+import { unknownPlatformsRule } from "./platform-rules/rules.js";
 
 export class FallbackPlatformsSystem {
   private _scsPlatforms: ScsPlatforms | null;
@@ -31,13 +32,15 @@ export class FallbackPlatformsSystem {
 
   applyPlatformsToService(service: Service): Service {
     return service.with({
-      movements: service.movements.map((movement) =>
-        this._applyPlatformsToMovement(movement, {
+      movements: service.movements.map((movement) => {
+        if (movement.type === "passing") return movement;
+
+        return this._applyPlatformsToServicingMovement(movement, {
           lineIds: service.lineIds,
           serviceTags: service.tags,
           terminusStopId: service.termination.stopId,
-        }),
-      ),
+        });
+      }),
     });
   }
 
@@ -60,42 +63,27 @@ export class FallbackPlatformsSystem {
     };
   }
 
-  private _applyPlatformsToMovement(
-    movement: ServiceMovement,
-    context: PlatformGuesstimationContext,
-  ): ServiceMovement {
-    if (movement.type === "passing") return movement;
-    return this._applyPlatformsToServicingMovement(movement, context);
-  }
-
   private _applyPlatformsToServicingMovement(
     movement: ServiceServicingMovement,
     context: PlatformGuesstimationContext,
   ): ServiceServicingMovement {
-    // We take platform data in this order of authority:
-    //
-    // 1) Platforms given in the GTFS feed.
-    // 2) Platforms from the Southern Cross platform data.
-    // 3) Platform rules defined in `platformRulesMapping`.
-    //
-    // If a previous source has already provided a platform, then the subsequent
-    // sources will not override it.
+    const platformRule =
+      platformRulesMapping[movement.stopId] ?? unknownPlatformsRule;
 
-    return this._applyPlatformsToMovementViaRules(
-      // This will do nothing if it's not at Southern Cross.
-      this._applyPlatformsToMovementAtSouthernCross(movement, context),
-
-      context,
-    );
+    return movement.with({
+      currentPosition:
+        movement.currentPosition ??
+        this._getSouthernCrossPlatformIfApplicable(movement, context) ??
+        platformRule(context),
+    });
   }
 
-  private _applyPlatformsToMovementAtSouthernCross(
+  private _getSouthernCrossPlatformIfApplicable(
     movement: ServiceServicingMovement,
     context: PlatformGuesstimationContext,
-  ): ServiceServicingMovement {
-    if (movement.stopId !== SOUTHERN_CROSS) return movement;
-    if (movement.currentPosition != null) return movement;
-    if (movement.type !== "originating") return movement;
+  ): ServicePosition | null {
+    if (movement.stopId !== SOUTHERN_CROSS) return null;
+    if (movement.type !== "originating") return null;
 
     const scheduledDepartureTime =
       movement.formerDepartureTime ?? movement.departureTime;
@@ -107,7 +95,7 @@ export class FallbackPlatformsSystem {
         x.terminusName === terminus.name &&
         x.scheduledDepartureTime.equals(scheduledDepartureTime),
     );
-    if (matches.length !== 1) return movement;
+    if (matches.length !== 1) return null;
 
     const match = itsOk(matches[0]);
 
@@ -122,28 +110,11 @@ export class FallbackPlatformsSystem {
 
     const stop = this._app.stops.require(movement.stopId);
     const position = stop.positions.find((x) => x.name === matchPlatformName);
-    if (position == null) return movement;
+    if (position == null) return null;
 
-    return movement.with({
-      currentPosition: {
-        id: position.id,
-        confidence: "high",
-      },
-    });
-  }
-
-  private _applyPlatformsToMovementViaRules(
-    movement: ServiceServicingMovement,
-    context: PlatformGuesstimationContext,
-  ): ServiceServicingMovement {
-    if (movement.currentPosition != null) return movement;
-
-    const rule = platformRulesMapping[movement.stopId];
-    if (rule == null) return movement;
-
-    const currentPosition = rule(context);
-    if (currentPosition == null) return movement;
-
-    return movement.with({ currentPosition });
+    return {
+      id: position.id,
+      confidence: "high",
+    };
   }
 }
