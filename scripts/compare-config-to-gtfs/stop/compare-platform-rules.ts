@@ -20,8 +20,8 @@ type GtfsScheduledTrip = ReturnType<
 
 const exemptionRules: Record<number, IncorrectPlatformRuleExemption> = {
   [stop.CAULFIELD]: caulfieldPlatformRuleExemption,
-  [stop.EPPING]: terminusStationPlatformRuleExemption,
   [stop.CLIFTON_HILL]: terminusStationPlatformRuleExemption,
+  [stop.EPPING]: terminusStationPlatformRuleExemption,
   [stop.HEIDELBERG]: terminusStationPlatformRuleExemption,
   [stop.MOOROOLBARK]: terminusStationPlatformRuleExemption,
   [stop.MORDIALLOC]: terminusStationPlatformRuleExemption,
