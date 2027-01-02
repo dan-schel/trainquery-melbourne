@@ -23,11 +23,12 @@ export const singlePlatformRulePlatform2: PlatformRule = () => {
   };
 };
 
-export const [simpleTwoPlatformsMapping, simpleTwoPlatformsRule] =
-  buildServiceTagRule({
-    [serviceTag.CITYBOUND]: position.PLATFORM_1,
-    [serviceTag.OUTBOUND]: position.PLATFORM_2,
-  });
+// TODO: This and `metroTunnelPlatformsRule` doesn't undergo the same validation
+// via unit test that the `buildLineTagServiceTagRule` rules do.
+export const simpleTwoPlatformsRule = buildServiceTagRule({
+  [serviceTag.CITYBOUND]: position.PLATFORM_1,
+  [serviceTag.OUTBOUND]: position.PLATFORM_2,
+})[1];
 
 export const [cityLoopPlatformsMapping, cityLoopPlatformsRule] =
   buildLineTagServiceTagRule({
@@ -37,11 +38,10 @@ export const [cityLoopPlatformsMapping, cityLoopPlatformsRule] =
     [lineTag.USES_PLATFORM_4_IN_CITY_LOOP]: position.PLATFORM_4,
   });
 
-export const [metroTunnelPlatformsMapping, metroTunnelPlatformsRule] =
-  buildServiceTagRule({
-    [serviceTag.WESTBOUND]: position.PLATFORM_1,
-    [serviceTag.EASTBOUND]: position.PLATFORM_2,
-  });
+export const metroTunnelPlatformsRule = buildServiceTagRule({
+  [serviceTag.WESTBOUND]: position.PLATFORM_1,
+  [serviceTag.EASTBOUND]: position.PLATFORM_2,
+})[1];
 
 export const [
   caulfieldToHawksburnPlatformsMapping,
