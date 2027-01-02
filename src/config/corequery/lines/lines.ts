@@ -16,7 +16,7 @@ export const ALAMEIN: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_BURNLEY_LOOP,
+    lineTag.USES_PLATFORM_4_IN_CITY_LOOP,
   ]),
   urlPath: "alamein",
   color: "blue",
@@ -95,7 +95,7 @@ export const BELGRAVE: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_BURNLEY_LOOP,
+    lineTag.USES_PLATFORM_4_IN_CITY_LOOP,
   ]),
   urlPath: "belgrave",
   color: "blue",
@@ -196,7 +196,7 @@ export const CITY_CIRCLE: LineConfig = {
     lineTag.SUBURBAN,
     lineTag.DISRUPTIONS_ONLY,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_CLIFTON_HILL_CITY_CIRCLE_LOOP,
+    lineTag.USES_PLATFORM_1_IN_CITY_LOOP,
   ]),
   urlPath: "citycircle",
   color: "red",
@@ -230,8 +230,8 @@ export const CRAIGIEBURN: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_NORTHERN_LOOP,
-    lineTag.USES_MAIN_SUBURBAN_LINES,
+    lineTag.USES_PLATFORM_3_IN_CITY_LOOP,
+    lineTag.PRIMARILY_USES_PLATFORMS_3_AND_4_AT_NORTH_MELBOURNE,
   ]),
   urlPath: "craigieburn",
   color: "yellow",
@@ -265,9 +265,9 @@ export const CRANBOURNE: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.METRO_TUNNEL,
-    lineTag.USES_CAULFIELD_LOOP,
-    lineTag.USES_CAULFIELD_LOCAL_LINES,
+    lineTag.USES_METRO_TUNNEL,
+    lineTag.USES_PLATFORM_2_IN_CITY_LOOP,
+    lineTag.USES_PLATFORMS_3_AND_4_FROM_CAULFIELD_TO_HAWKSBURN,
   ]),
   urlPath: "cranbourne",
   color: "cyan",
@@ -312,16 +312,16 @@ export const FLEMINGTON_RACECOURSE: LineConfig = {
     lineTag.SUBURBAN,
     lineTag.SPECIAL_EVENTS_ONLY,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_THROUGH_SUBURBAN_LINES,
 
-    // Kinda contradicts `THROUGH_SUBURBAN` as it (platforms 5 & 6 at North
-    // Melbourne) can't use the loop, but I don't think this line really ever
+    // These two kinda contradict each other as platforms 5 & 6 at North
+    // Melbourne can't use the loop, but I don't think this line really ever
     // uses the loop anyway. It's just for safety, since any trains using the
     // loop where the platform is unknown will be accidentally hidden by
     // default, as the default feeds are platform-based, so it's super important
     // that every line which could use the loop has (at least) a guesstimated
     // platform.
-    lineTag.USES_NORTHERN_LOOP,
+    lineTag.USES_PLATFORMS_5_AND_6_AT_NORTH_MELBOURNE_AND_FOOTSCRAY,
+    lineTag.USES_PLATFORM_3_IN_CITY_LOOP,
   ]),
   urlPath: "flemingtonracecourse",
   color: "gray",
@@ -346,8 +346,8 @@ export const FRANKSTON: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_CAULFIELD_LOOP,
-    lineTag.USES_CAULFIELD_THROUGH_LINES,
+    lineTag.USES_PLATFORM_2_IN_CITY_LOOP,
+    lineTag.USES_PLATFORMS_1_AND_2_FROM_CAULFIELD_TO_HAWKSBURN,
   ]),
   urlPath: "frankston",
   color: "green",
@@ -433,7 +433,7 @@ export const GIPPSLAND: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.REGIONAL,
     lineTag.REGIONAL_GTFS_SUBFEED,
-    lineTag.USES_CAULFIELD_LOCAL_LINES,
+    lineTag.USES_PLATFORMS_3_AND_4_FROM_CAULFIELD_TO_HAWKSBURN,
   ]),
   urlPath: "gippsland",
   color: "purple",
@@ -475,7 +475,7 @@ export const GLEN_WAVERLEY: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_BURNLEY_LOOP,
+    lineTag.USES_PLATFORM_4_IN_CITY_LOOP,
   ]),
   urlPath: "glenwaverley",
   color: "blue",
@@ -508,7 +508,7 @@ export const HURSTBRIDGE: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_CLIFTON_HILL_CITY_CIRCLE_LOOP,
+    lineTag.USES_PLATFORM_1_IN_CITY_LOOP,
   ]),
   urlPath: "hurstbridge",
   color: "red",
@@ -549,7 +549,7 @@ export const LILYDALE: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_BURNLEY_LOOP,
+    lineTag.USES_PLATFORM_4_IN_CITY_LOOP,
   ]),
   urlPath: "lilydale",
   color: "blue",
@@ -589,7 +589,7 @@ export const MERNDA: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_CLIFTON_HILL_CITY_CIRCLE_LOOP,
+    lineTag.USES_PLATFORM_1_IN_CITY_LOOP,
   ]),
   urlPath: "mernda",
   color: "red",
@@ -631,9 +631,9 @@ export const PAKENHAM: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.METRO_TUNNEL,
-    lineTag.USES_CAULFIELD_LOOP,
-    lineTag.USES_CAULFIELD_LOCAL_LINES,
+    lineTag.USES_METRO_TUNNEL,
+    lineTag.USES_PLATFORM_2_IN_CITY_LOOP,
+    lineTag.USES_PLATFORMS_3_AND_4_FROM_CAULFIELD_TO_HAWKSBURN,
   ]),
   urlPath: "pakenham",
   color: "cyan",
@@ -715,7 +715,12 @@ export const SEYMOUR: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.REGIONAL,
     lineTag.REGIONAL_GTFS_SUBFEED,
-    lineTag.USES_EAST_SUBURBAN_LINES,
+
+    // I don't have a strong source for this, but Railmaps claims it's the case,
+    // and it would make sense given it shares track with the Craigieburn line
+    // for part of its route. I know I've seen V/Line trains using platforms 1
+    // and 2 in the past, but that was pre-Metro Tunnel.
+    lineTag.PRIMARILY_USES_PLATFORMS_3_AND_4_AT_NORTH_MELBOURNE,
   ]),
   urlPath: "seymour",
   color: "purple",
@@ -798,7 +803,7 @@ export const SUNBURY: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.METRO_TUNNEL,
+    lineTag.USES_METRO_TUNNEL,
   ]),
   urlPath: "sunbury",
   color: "cyan",
@@ -834,8 +839,8 @@ export const UPFIELD: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_NORTHERN_LOOP,
-    lineTag.USES_EAST_SUBURBAN_LINES,
+    lineTag.USES_PLATFORM_3_IN_CITY_LOOP,
+    lineTag.USES_PLATFORMS_1_AND_2_AT_NORTH_MELBOURNE,
   ]),
   urlPath: "upfield",
   color: "yellow",
@@ -867,7 +872,7 @@ export const WERRIBEE: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_THROUGH_SUBURBAN_LINES,
+    lineTag.USES_PLATFORMS_5_AND_6_AT_NORTH_MELBOURNE_AND_FOOTSCRAY,
   ]),
   urlPath: "werribee",
   color: "pink",
@@ -903,7 +908,7 @@ export const WILLIAMSTOWN: LineConfig = {
   tags: applyLineTagSuccession([
     lineTag.SUBURBAN_FULL_TIME,
     lineTag.SUBURBAN_GTFS_SUBFEED,
-    lineTag.USES_THROUGH_SUBURBAN_LINES,
+    lineTag.USES_PLATFORMS_5_AND_6_AT_NORTH_MELBOURNE_AND_FOOTSCRAY,
   ]),
   urlPath: "williamstown",
   color: "pink",

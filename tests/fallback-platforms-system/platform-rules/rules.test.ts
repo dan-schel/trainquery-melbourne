@@ -13,12 +13,8 @@ import {
   cityLoopPlatformsRule,
   footscrayPlatformsMapping,
   footscrayPlatformsRule,
-  metroTunnelPlatformsMapping,
-  metroTunnelPlatformsRule,
   northMelbournePlatformsMapping,
   northMelbournePlatformsRule,
-  simpleTwoPlatformsMapping,
-  simpleTwoPlatformsRule,
   singlePlatformRule,
   singlePlatformRulePlatform2,
   sunshinePlatformsMapping,
@@ -89,19 +85,9 @@ describe("singlePlatformRulePlatform2", () => {
 
 describe.each([
   {
-    name: "simpleTwoPlatformsRule",
-    mapping: simpleTwoPlatformsMapping,
-    rule: simpleTwoPlatformsRule,
-  },
-  {
     name: "cityLoopPlatformsRule",
     mapping: cityLoopPlatformsMapping,
     rule: cityLoopPlatformsRule,
-  },
-  {
-    name: "metroTunnelPlatformsRule",
-    mapping: metroTunnelPlatformsMapping,
-    rule: metroTunnelPlatformsRule,
   },
   {
     name: "caulfieldToHawksburnPlatformsRule",

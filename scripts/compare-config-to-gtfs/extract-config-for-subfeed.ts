@@ -13,9 +13,9 @@ import { stopGtfsIds } from "../../src/config/gtfs/stop-gtfs-ids.js";
 import { lineGtfsIds } from "../../src/config/gtfs/line-gtfs-ids.js";
 
 export function extractConfigForSubfeed(subfeed: Subfeed) {
-  const lineRoutesMapping = {
-    suburban: suburbanGtfsConfig.lineRoutesMapping,
-    regional: regionalGtfsConfig.lineRoutesMapping,
+  const gtfsConfig = {
+    suburban: suburbanGtfsConfig,
+    regional: regionalGtfsConfig,
   }[subfeed];
 
   return {
@@ -23,6 +23,6 @@ export function extractConfigForSubfeed(subfeed: Subfeed) {
     lines: lintableConfig.lines.filter((x) => getSubfeedsWithLine(x)[subfeed]),
     stopGtfsIdsConfig: splitMultifeedIdConfig(stopGtfsIds)[subfeed],
     lineGtfsIdsConfig: splitMultifeedIdConfig(lineGtfsIds)[subfeed],
-    routes: lineRoutesMapping,
+    gtfsConfig,
   };
 }
