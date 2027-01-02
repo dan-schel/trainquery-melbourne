@@ -11,6 +11,8 @@ import * as stop from "../../../src/config/corequery/stops/stop-ids.js";
 import { caulfieldPlatformRuleExemption } from "./platform-rule-exemptions/caulfield.js";
 import type { IncorrectPlatformRuleExemption } from "./platform-rule-exemptions/types.js";
 import { terminusStationPlatformRuleExemption } from "./platform-rule-exemptions/terminus-station.js";
+import { cliftonHillPlatformRuleExemption } from "./platform-rule-exemptions/clifton-hill.js";
+import { upperFerntreeGullyPlatformRuleExemption } from "./platform-rule-exemptions/upper-ferntree-gully.js";
 
 // TODO: `corequery-gtfs` should just export these, then we wouldn't have to
 // resort to this sort of thing.
@@ -20,12 +22,15 @@ type GtfsScheduledTrip = ReturnType<
 
 const exemptionRules: Record<number, IncorrectPlatformRuleExemption> = {
   [stop.CAULFIELD]: caulfieldPlatformRuleExemption,
-  [stop.CLIFTON_HILL]: terminusStationPlatformRuleExemption,
+  [stop.CLIFTON_HILL]: cliftonHillPlatformRuleExemption,
   [stop.EPPING]: terminusStationPlatformRuleExemption,
   [stop.HEIDELBERG]: terminusStationPlatformRuleExemption,
   [stop.MOOROOLBARK]: terminusStationPlatformRuleExemption,
   [stop.MORDIALLOC]: terminusStationPlatformRuleExemption,
-  [stop.UPPER_FERNTREE_GULLY]: terminusStationPlatformRuleExemption,
+  [stop.UPPER_FERNTREE_GULLY]: upperFerntreeGullyPlatformRuleExemption,
+
+  // North Melbourne is truly a free-for-all.
+  [stop.NORTH_MELBOURNE]: () => true,
 };
 
 type OffencesList = { stopId: number; example: string }[];

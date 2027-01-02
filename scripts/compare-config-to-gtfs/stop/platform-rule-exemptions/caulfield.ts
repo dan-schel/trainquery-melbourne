@@ -10,14 +10,14 @@ export const caulfieldPlatformRuleExemption: IncorrectPlatformRuleExemption = (
 ) => {
   if (terminusStationPlatformRuleExemption(context)) return true;
 
-  const { movement, gtfsPosition: fromGtfs, rulePosition: fromRule } = context;
+  const { movement, rulePosition: from, gtfsPosition: to } = context;
 
   const secondOfDay = movement.timeRelevantToDeparturesAlgorithm.secondOfDay;
   const isOvernight = secondOfDay < TIME_7_30_AM || secondOfDay >= TIME_10_PM;
 
   const movedToIslandPlatform =
-    (fromRule === position.PLATFORM_1 && fromGtfs === position.PLATFORM_2) ||
-    (fromRule === position.PLATFORM_4 && fromGtfs === position.PLATFORM_3);
+    (from === position.PLATFORM_1 && to === position.PLATFORM_2) ||
+    (from === position.PLATFORM_4 && to === position.PLATFORM_3);
 
   return isOvernight && movedToIslandPlatform;
 };
