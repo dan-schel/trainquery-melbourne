@@ -7,12 +7,26 @@ import { getStopName } from "../../../src/utils/get-stop-name.js";
 import { getPositionName } from "../../../src/utils/get-position-name.js";
 import type { IssueCollector } from "../issue-collector.js";
 import { stops } from "../../../src/config/corequery/stops/index.js";
+import * as stop from "../../../src/config/corequery/stops/stop-ids.js";
+import { caulfieldPlatformRuleExemption } from "./platform-rule-exemptions/caulfield.js";
+import type { IncorrectPlatformRuleExemption } from "./platform-rule-exemptions/types.js";
+import { terminusStationPlatformRuleExemption } from "./platform-rule-exemptions/terminus-station.js";
 
-// TODO: `corequery-gtfs` should just export it, then we wouldn't have to resort
-// to this.
+// TODO: `corequery-gtfs` should just export these, then we wouldn't have to
+// resort to this sort of thing.
 type GtfsScheduledTrip = ReturnType<
   GtfsFeed["scheduleData"]["allTrips"]
 >[number];
+
+const exemptionRules: Record<number, IncorrectPlatformRuleExemption> = {
+  [stop.CAULFIELD]: caulfieldPlatformRuleExemption,
+  [stop.EPPING]: terminusStationPlatformRuleExemption,
+  [stop.CLIFTON_HILL]: terminusStationPlatformRuleExemption,
+  [stop.HEIDELBERG]: terminusStationPlatformRuleExemption,
+  [stop.MOOROOLBARK]: terminusStationPlatformRuleExemption,
+  [stop.MORDIALLOC]: terminusStationPlatformRuleExemption,
+  [stop.UPPER_FERNTREE_GULLY]: terminusStationPlatformRuleExemption,
+};
 
 type OffencesList = { stopId: number; example: string }[];
 
@@ -104,6 +118,11 @@ function findMovementWithBadPlatform(trip: GtfsScheduledTrip) {
         rulePosition,
       };
     } else if (gtfsPosition != null && rulePosition !== gtfsPosition) {
+      const exemptionRule = exemptionRules[movement.stopId];
+      const exemptionContext = { trip, movement, gtfsPosition, rulePosition };
+      const isExempt = exemptionRule?.(exemptionContext) ?? false;
+      if (isExempt) continue;
+
       return {
         issueType: "incorrect" as const,
         movement,
