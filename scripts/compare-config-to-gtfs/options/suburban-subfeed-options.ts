@@ -1,9 +1,14 @@
-import type { ComparisonOptions } from "./comparison-options.js";
-import * as line from "../../src/config/corequery/lines/line-ids.js";
-import * as stop from "../../src/config/corequery/stops/stop-ids.js";
+import type { ComparisonOptions } from "../comparison-options.js";
+import * as line from "../../../src/config/corequery/lines/line-ids.js";
+import * as stop from "../../../src/config/corequery/stops/stop-ids.js";
 import { isPresent } from "@dan-schel/js-utils";
-import { NONSENSE_GTFS_STOP_ID_REGEX } from "../utils/gtfs/magic-values.js";
-import { stopGtfsIds } from "../../src/config/gtfs/stop-gtfs-ids.js";
+import { NONSENSE_GTFS_STOP_ID_REGEX } from "../../utils/gtfs/magic-values.js";
+import { stopGtfsIds } from "../../../src/config/gtfs/stop-gtfs-ids.js";
+import { caulfieldPlatformRuleExemption } from "./caulfield-platform-rule-exemption.js";
+import {
+  createTemporaryExceptionExpiringOn,
+  terminusStationPlatformRuleExemption,
+} from "../stop/utils/platform-rule-exemptions.js";
 
 export const suburbanSubfeedOptions: ComparisonOptions = {
   lines: {
@@ -76,6 +81,34 @@ export const suburbanSubfeedOptions: ComparisonOptions = {
         "22187",
       ],
     },
+  },
+
+  platformRuleExemptions: {
+    // These are all examples of stations where the vast majority of trains run
+    // through, and consistent rules define which platforms they use, but some
+    // trains terminate and don't follow those rules.
+    //
+    // I could consider just exempting all terminating/originating movements
+    // from linting, but stations where trains always/very frequently terminate
+    // should honestly just use `unknownPlatformsRule`. I think on the whole,
+    // the stations listed below are examples where a high-enough percentage of
+    // trains run through to justify still having platform rules.
+    [stop.EPPING]: terminusStationPlatformRuleExemption,
+    [stop.HEIDELBERG]: terminusStationPlatformRuleExemption,
+    [stop.MOOROOLBARK]: terminusStationPlatformRuleExemption,
+    [stop.MORDIALLOC]: terminusStationPlatformRuleExemption,
+
+    // Some night-network services at Caulfield use the island platform.
+    [stop.CAULFIELD]: caulfieldPlatformRuleExemption,
+
+    // North Melbourne is truly a free-for-all.
+    [stop.NORTH_MELBOURNE]: () => true,
+
+    // Some weird stuff going on at these stations. I'm hoping it'll just go away.
+    // I don't like my chances though :/
+    [stop.CLIFTON_HILL]: createTemporaryExceptionExpiringOn("2027-01-30"),
+    [stop.UPPER_FERNTREE_GULLY]:
+      createTemporaryExceptionExpiringOn("2027-01-30"),
   },
 };
 

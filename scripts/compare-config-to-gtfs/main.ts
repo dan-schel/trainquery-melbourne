@@ -5,8 +5,8 @@ import { readGtfsCsvs } from "../../src/gtfs/retrieval/schedule/read-gtfs-csvs.j
 import { IssueCollector } from "./issue-collector.js";
 import { extractConfigForSubfeed } from "./extract-config-for-subfeed.js";
 import { compareSubfeed } from "./compare-subfeed.js";
-import { suburbanSubfeedOptions } from "./suburban-subfeed-options.js";
-import { regionalSubfeedOptions } from "./regional-subfeed-options.js";
+import { suburbanSubfeedOptions } from "./options/suburban-subfeed-options.js";
+import { regionalSubfeedOptions } from "./options/regional-subfeed-options.js";
 import { reportToGithub } from "./output-to-github/report-to-github.js";
 import { GithubClient } from "./output-to-github/github-client.js";
 import { createGithubIssueFlag } from "./output-to-github/constants.js";

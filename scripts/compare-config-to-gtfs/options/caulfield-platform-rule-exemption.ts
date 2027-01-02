@@ -1,6 +1,8 @@
-import type { IncorrectPlatformRuleExemption } from "./types.js";
-import * as position from "../../../../src/config/corequery/stops/stop-position-ids.js";
-import { terminusStationPlatformRuleExemption } from "./terminus-station.js";
+import {
+  terminusStationPlatformRuleExemption,
+  type IncorrectPlatformRuleExemption,
+} from "../stop/utils/platform-rule-exemptions.js";
+import * as position from "../../../src/config/corequery/stops/stop-position-ids.js";
 
 const TIME_7_30_AM = 7 * 60 * 60 + 30 * 60;
 const TIME_10_PM = 22 * 60 * 60;

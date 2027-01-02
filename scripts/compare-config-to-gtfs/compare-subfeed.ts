@@ -78,5 +78,10 @@ export function compareSubfeed({
   gtfsSystem.onNewScheduleData(gtfsFeed, { tripUpdates: [] });
 
   checkGtfsParsingErrors({ gtfsSystem, issues });
-  comparePlatformRules({ gtfsSystem, stops, issues });
+  comparePlatformRules({
+    gtfsSystem,
+    stops,
+    issues,
+    exemptionRules: options.platformRuleExemptions ?? {},
+  });
 }

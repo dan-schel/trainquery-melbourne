@@ -1,5 +1,7 @@
 import type { GtfsFeed } from "corequery-gtfs";
 
+const LINT_TIMEZONE = "Australia/Melbourne";
+
 export type IncorrectPlatformRuleExemption = (context: {
   trip: GtfsScheduledTrip;
   movement: GtfsScheduledServicingMovement;
@@ -16,3 +18,17 @@ type GtfsScheduledServicingMovement = Exclude<
   GtfsScheduledTrip["movements"][number],
   { type: "passing" }
 >;
+
+export function createTemporaryExceptionExpiringOn(
+  expiryDate: string,
+): IncorrectPlatformRuleExemption {
+  const today = Temporal.Now.plainDateISO(LINT_TIMEZONE);
+  const expiry = Temporal.PlainDate.from(expiryDate);
+
+  return () => Temporal.PlainDate.compare(today, expiry) < 0;
+}
+
+export const terminusStationPlatformRuleExemption: IncorrectPlatformRuleExemption =
+  (context) => {
+    return context.movement.type !== "regular";
+  };
