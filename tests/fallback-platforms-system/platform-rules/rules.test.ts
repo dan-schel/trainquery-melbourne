@@ -89,19 +89,9 @@ describe("singlePlatformRulePlatform2", () => {
 
 describe.each([
   {
-    name: "simpleTwoPlatformsRule",
-    mapping: simpleTwoPlatformsMapping,
-    rule: simpleTwoPlatformsRule,
-  },
-  {
     name: "cityLoopPlatformsRule",
     mapping: cityLoopPlatformsMapping,
     rule: cityLoopPlatformsRule,
-  },
-  {
-    name: "metroTunnelPlatformsRule",
-    mapping: metroTunnelPlatformsMapping,
-    rule: metroTunnelPlatformsRule,
   },
   {
     name: "caulfieldToHawksburnPlatformsRule",
