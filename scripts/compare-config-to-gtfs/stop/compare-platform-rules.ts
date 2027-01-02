@@ -11,8 +11,7 @@ import * as stop from "../../../src/config/corequery/stops/stop-ids.js";
 import { caulfieldPlatformRuleExemption } from "./platform-rule-exemptions/caulfield.js";
 import type { IncorrectPlatformRuleExemption } from "./platform-rule-exemptions/types.js";
 import { terminusStationPlatformRuleExemption } from "./platform-rule-exemptions/terminus-station.js";
-import { cliftonHillPlatformRuleExemption } from "./platform-rule-exemptions/clifton-hill.js";
-import { upperFerntreeGullyPlatformRuleExemption } from "./platform-rule-exemptions/upper-ferntree-gully.js";
+import { temporaryExceptionExpiringOn } from "./platform-rule-exemptions/temporary-exception.js";
 
 // TODO: `corequery-gtfs` should just export these, then we wouldn't have to
 // resort to this sort of thing.
@@ -21,16 +20,30 @@ type GtfsScheduledTrip = ReturnType<
 >[number];
 
 const exemptionRules: Record<number, IncorrectPlatformRuleExemption> = {
-  [stop.CAULFIELD]: caulfieldPlatformRuleExemption,
-  [stop.CLIFTON_HILL]: cliftonHillPlatformRuleExemption,
+  // These are all examples of stations where the majority of trains run through
+  // using consistent rules, but some trains terminate and don't follow those
+  // rules.
+  //
+  // Note: The reason NOT to just exempt all terminating/originating movements
+  // from linting, is that stations where trains always/very frequently
+  // terminate should honestly just use `unknownPlatformsRule`. I think on the
+  // whole, these stations listed below are examples where a high-enough
+  // percentage of trains run through to justify still having platform rules.
   [stop.EPPING]: terminusStationPlatformRuleExemption,
   [stop.HEIDELBERG]: terminusStationPlatformRuleExemption,
   [stop.MOOROOLBARK]: terminusStationPlatformRuleExemption,
   [stop.MORDIALLOC]: terminusStationPlatformRuleExemption,
-  [stop.UPPER_FERNTREE_GULLY]: upperFerntreeGullyPlatformRuleExemption,
+
+  // Some night-network services at Caulfield use the island platform.
+  [stop.CAULFIELD]: caulfieldPlatformRuleExemption,
 
   // North Melbourne is truly a free-for-all.
   [stop.NORTH_MELBOURNE]: () => true,
+
+  // Some weird stuff going on at these stations. I'm hoping it'll just go away.
+  // I don't like my chances though :/
+  [stop.CLIFTON_HILL]: temporaryExceptionExpiringOn("2027-01-30"),
+  [stop.UPPER_FERNTREE_GULLY]: temporaryExceptionExpiringOn("2027-01-30"),
 };
 
 type OffencesList = { stopId: number; example: string }[];
