@@ -5,7 +5,7 @@
     "@eslint/js": "10.0.1",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
-    "adm-zip": "0.6.1",
+    "adm-zip": "0.7.2",
     "chalk": "6.0.1",
     "corequery": "0.53.0",
     "corequery-gtfs": "5.0.0",
